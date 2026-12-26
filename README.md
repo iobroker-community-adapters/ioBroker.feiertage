@@ -33,12 +33,17 @@ Windows: [![AppVeyor](https://ci.appveyor.com/api/projects/status/github/iobroke
 
 ## Changelog
 
-### **WORK IN PROGRESS**
-- (copilot) Adapter requires node.js >= 22.19.0 now
 <!--
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+- (copilot) Adapter requires node.js >= 22.19.0 now
+- (Schimi1983) On the 30th of December the 1st of January is reported as the day after tomorrow again [#505]
+- (Schimi1983) The next holiday is calculated correctly if it is in the following year [#505]
+- (Schimi1983) Holiday names are shown in English if there is no text for the system language, instead of "undefined" [#505]
+- (Schimi1983) States are cleared if no holiday is enabled [#413]
+
 ### 1.4.0 (2026-05-04)
 - (copilot) Adapter requires node.js >= 22 now
 - (copilot) Adapter requires admin >= 7.7.22 now

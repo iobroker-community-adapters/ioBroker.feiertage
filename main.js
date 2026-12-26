@@ -34,121 +34,112 @@ class Feiertage extends utils.Adapter {
     // check the holidays
     async checkHolidays() {
         if (!this.readSettings()) {
-            this.log.error('No holiday is enabled');
+            this.log.warn('No holiday is enabled');
+            await this.clearStates();
             return false;
         }
 
-        const now = new Date();
-        let year = now.getFullYear();
-        let isLeap = this.getIsLeap(year);
+        await this.writeDay('heute', 'today', 0);
+        await this.writeDay('morgen', 'tomorrow', 1);
+        await this.writeDay('uebermorgen', 'aftertomorrow', 2);
 
-        // Easter sunday: day of the year
-        let easter = this.getEastern(year);
-
-        // Day of the year
-        const todayStart = new Date(now.setHours(0, 0, 0, 0));
-        const newYear = new Date(year, 0, 1);
-        const diffDays = (todayStart.getTime() - newYear.getTime()) / ONE_DAY_MS + 1;
-        let day = Math.ceil(diffDays);
-        const todayIs = Math.ceil(diffDays);
-
-        // 4th advent (sunday before first christmas day)
-        let advent4 = this.getAdvent4(year);
-
-        // today (day)
-        let hd = this.getHoliday(day, isLeap, easter, advent4, year);
-        this.setState('heute.Name', { ack: true, val: this.getHoliday(day, isLeap, easter, advent4, year, 'de') });
-        this.setState('heute.boolean', { ack: true, val: !!hd });
-        this.setState('today.name', { ack: true, val: hd });
-        this.setState('today.boolean', { ack: true, val: !!hd });
-
-        // tomorrow (tommo)
-        let tommo = day + 1;
-        let tommoYear = year;
-        let tommoIsLeap = isLeap;
-        let tommoEaster = easter;
-        let tommoAdvent4 = advent4;
-        if (tommo > 365 + isLeap) {
-            tommo = 1;
+        // next holiday: every rule matches once a year, so there is always a hit within two years
+        let duration = 1;
+        while (duration < 2 * 366 && !this.getHolidayInDays(duration)) {
+            duration++;
         }
-        if (tommo < todayIs) {
-            tommoYear++;
-            tommoIsLeap = this.getIsLeap(tommoYear);
-            tommoEaster = this.getEastern(tommoYear);
-            tommoAdvent4 = this.getAdvent4(tommoYear);
-        }
-        hd = this.getHoliday(tommo, tommoIsLeap, tommoEaster, tommoAdvent4, tommoYear);
-        await this.setStateAsync('morgen.Name', {
-            ack: true,
-            val: this.getHoliday(tommo, tommoIsLeap, tommoEaster, tommoAdvent4, tommoYear, 'de'),
-        });
-        await this.setStateAsync('morgen.boolean', { ack: true, val: !!hd });
-        await this.setStateAsync('tomorrow.name', { ack: true, val: hd });
-        await this.setStateAsync('tomorrow.boolean', { ack: true, val: !!hd });
+        const name = this.getHolidayInDays(duration);
+        const nextHoliday = this.formatDate(this.getDateInDays(duration));
+        this.log.info(`Next holiday: ${name} is in ${duration} days on ${nextHoliday}`);
 
-        // the day after tomorrow (datommo)
-        let datommo = day + 2;
-        let datommoYear = year;
-        let datommoIsLeap = isLeap;
-        let datommoEaster = easter;
-        let datommoAdvent4 = advent4;
-        if (datommo > 365 + isLeap) {
-            datommo = 2;
-        }
-        if (datommo < todayIs) {
-            datommoYear++;
-            datommoIsLeap = this.getIsLeap(datommoYear);
-            datommoEaster = this.getEastern(datommoYear);
-            datommoAdvent4 = this.getAdvent4(datommoYear);
-        }
-        hd = this.getHoliday(datommo, datommoIsLeap, datommoEaster, datommoAdvent4, datommoYear);
-        await this.setStateAsync('uebermorgen.Name', {
-            ack: true,
-            val: this.getHoliday(datommo, datommoIsLeap, datommoEaster, datommoAdvent4, datommoYear, 'de'),
-        });
-        await this.setStateAsync('uebermorgen.boolean', { ack: true, val: !!hd });
-        await this.setStateAsync('aftertomorrow.name', { ack: true, val: hd });
-        await this.setStateAsync('aftertomorrow.boolean', { ack: true, val: !!hd });
-
-        // next holiday
-        let duration = 0;
-        do {
-            day++;
-            if (day > 365 + isLeap) {
-                day = 1;
-            }
-            duration = duration + 1;
-            hd = this.getHoliday(day, isLeap, easter, advent4, year);
-
-            if (hd) {
-                if (day < todayIs) {
-                    year++;
-                    isLeap = this.getIsLeap(year);
-                    easter = this.getEastern(year);
-                    advent4 = this.getAdvent4(year);
-                }
-                const date = this.getDateFromYearsDay(day, year);
-                await this.setStateAsync('naechster.Name', {
-                    ack: true,
-                    val: this.getHoliday(day, isLeap, easter, advent4, year, 'de'),
-                });
-                await this.setStateAsync('next.name', { ack: true, val: hd });
-
-                const nextHoliday = this.formatDate(date);
-                this.log.info(`Next holiday: ${hd} is in ${duration} days on ${nextHoliday}`);
-
-                await this.setStateAsync('naechster.Datum', nextHoliday, true);
-                await this.setStateAsync('next.date', nextHoliday, true);
-
-                await this.setStateAsync('naechster.Dauer', duration, true);
-                await this.setStateAsync('next.duration', duration, true);
-                break;
-            }
-        } while (!hd);
+        await this.setState('naechster.Name', this.getHolidayInDays(duration, 'de'), true);
+        await this.setState('next.name', name, true);
+        await this.setState('naechster.Datum', nextHoliday, true);
+        await this.setState('next.date', nextHoliday, true);
+        await this.setState('naechster.Dauer', duration, true);
+        await this.setState('next.duration', duration, true);
 
         this.log.info('all objects written');
 
         return true;
+    }
+
+    /**
+     * Write the states of one day
+     *
+     * @param {string} idDe - German channel
+     * @param {string} idEn - English channel
+     * @param {number} days - days from today
+     */
+    async writeDay(idDe, idEn, days) {
+        const name = this.getHolidayInDays(days);
+        await this.setState(`${idDe}.Name`, this.getHolidayInDays(days, 'de'), true);
+        await this.setState(`${idDe}.boolean`, !!name, true);
+        await this.setState(`${idEn}.name`, name, true);
+        await this.setState(`${idEn}.boolean`, !!name, true);
+    }
+
+    // Without any selected holiday the values of the last run must not stay
+    async clearStates() {
+        for (const id of ['heute', 'morgen', 'uebermorgen']) {
+            await this.setState(`${id}.Name`, '', true);
+            await this.setState(`${id}.boolean`, false, true);
+        }
+        for (const id of ['today', 'tomorrow', 'aftertomorrow']) {
+            await this.setState(`${id}.name`, '', true);
+            await this.setState(`${id}.boolean`, false, true);
+        }
+        for (const id of ['naechster.Name', 'naechster.Datum', 'next.name', 'next.date']) {
+            await this.setState(id, '', true);
+        }
+        await this.setState('naechster.Dauer', null, true);
+        await this.setState('next.duration', null, true);
+    }
+
+    /**
+     * Calendar date a number of days from today (noon, so a clock change cannot move the date)
+     *
+     * @param {number} days - days from today
+     */
+    getDateInDays(days) {
+        const now = new Date();
+        return new Date(now.getFullYear(), now.getMonth(), now.getDate() + days, 12);
+    }
+
+    /**
+     * Name of the holiday a number of days from today, always calculated with the year of that date
+     *
+     * @param {number} days - days from today
+     * @param {string} [lang] - language, default is the system language
+     */
+    getHolidayInDays(days, lang) {
+        const date = this.getDateInDays(days);
+        const year = date.getFullYear();
+        const day = this.getDayOfYear(year, date.getMonth(), date.getDate());
+        return this.getHoliday(day, this.getIsLeap(year), this.getEastern(year), this.getAdvent4(year), year, lang);
+    }
+
+    /**
+     * Day of the year (1 = 1st of January), independent of time zone and clock change
+     *
+     * @param {number} year - full year
+     * @param {number} month - month, 0 = January
+     * @param {number} day - day of the month
+     */
+    getDayOfYear(year, month, day) {
+        return (Date.UTC(year, month, day) - Date.UTC(year, 0, 1)) / ONE_DAY_MS + 1;
+    }
+
+    /**
+     * Name of a holiday with its comment. Texts exist in English, German and Russian only.
+     *
+     * @param {string} h - key of the holiday
+     * @param {string} lang - language
+     */
+    getName(h, lang) {
+        const name = holidays[h][lang];
+        const comment = holidays[h][`comment_${name ? lang : 'en'}`];
+        return (name || holidays[h].en) + (comment ? ` ${comment}` : '');
     }
 
     readSettings() {
@@ -170,70 +161,29 @@ class Feiertage extends utils.Adapter {
 
     // Get the name of holiday for the day of the year
     getHoliday(day, isLeap, easter, advent4, year, _lang) {
-        _lang = _lang || this.lang;
-
         for (const h in holidays) {
-            if (holidays[h].enabled) {
-                if (
-                    holidays[h].offset !== 'undefined' &&
-                    1 + holidays[h].offset + (holidays[h].offset >= 59 ? isLeap : 0) === day
-                ) {
-                    return (
-                        holidays[h][_lang] +
-                        (holidays[h][`comment_${_lang}`] ? ` ${holidays[h][`comment_${_lang}`]}` : '')
-                    );
-                }
-                if (holidays[h].easterOffset !== 'undefined' && easter + holidays[h].easterOffset === day) {
-                    return (
-                        holidays[h][_lang] +
-                        (holidays[h][`comment_${_lang}`] ? ` ${holidays[h][`comment_${_lang}`]}` : '')
-                    );
-                }
-                if (holidays[h].advent4Offset !== 'undefined' && advent4 + holidays[h].advent4Offset === day) {
-                    return (
-                        holidays[h][_lang] +
-                        (holidays[h][`comment_${_lang}`] ? ` ${holidays[h][`comment_${_lang}`]}` : '')
-                    );
-                }
-                if (holidays[h].april30Offset !== 'undefined') {
-                    const newYear = new Date(year, 0, 1);
-                    const april30date = new Date(year, 3, 30, 0, 0, 0);
-                    const april30num = Math.ceil((april30date.getTime() - newYear.getTime()) / ONE_DAY_MS + 1);
-                    const mday = april30num - april30date.getDay() + holidays[h].april30Offset;
-
-                    if (mday === day) {
-                        return (
-                            holidays[h][_lang] +
-                            (holidays[h][`comment_${_lang}`] ? ` ${holidays[h][`comment_${_lang}`]}` : '')
-                        );
-                    }
-                }
-                if (holidays[h].michaelisOffset !== 'undefined') {
-                    const newYear = new Date(year, 0, 1);
-                    const michaelisDate = new Date(year, 8, 29, 0, 0, 0);
-                    const michaelisNum = Math.ceil((michaelisDate.getTime() - newYear.getTime()) / ONE_DAY_MS + 1);
-
-                    if (michaelisNum + (holidays[h].michaelisOffset - michaelisDate.getDay()) === day) {
-                        return (
-                            holidays[h][_lang] +
-                            (holidays[h][`comment_${_lang}`] ? ` ${holidays[h][`comment_${_lang}`]}` : '')
-                        );
-                    }
-                }
+            const { enabled, offset, easterOffset, advent4Offset, april30Offset, michaelisOffset } = holidays[h];
+            if (!enabled) {
+                continue;
+            }
+            let match;
+            if (offset !== undefined) {
+                match = 1 + offset + (offset >= 59 ? isLeap : 0);
+            } else if (easterOffset !== undefined) {
+                match = easter + easterOffset;
+            } else if (advent4Offset !== undefined) {
+                match = advent4 + advent4Offset;
+            } else if (april30Offset !== undefined) {
+                match = this.getDayOfYear(year, 3, 30) - new Date(year, 3, 30).getDay() + april30Offset;
+            } else if (michaelisOffset !== undefined) {
+                match = this.getDayOfYear(year, 8, 29) - new Date(year, 8, 29).getDay() + michaelisOffset;
+            }
+            if (match === day) {
+                return this.getName(h, _lang || this.lang);
             }
         }
 
         return '';
-    }
-
-    getDateFromYearsDay(day, year) {
-        const dayMs = (day - 1) * ONE_DAY_MS; // Day of the year in ms from 01.01 00:00:00
-        const newYear = new Date(year, 0, 1, 0, 0, 0, 0); // This year 01.01 00:00:00
-        const newYearMs = newYear.getTime();
-        const date = new Date();
-
-        date.setTime(newYearMs + dayMs); // Add to current New year the ms
-        return date;
     }
 
     getIsLeap(year) {
@@ -250,12 +200,7 @@ class Feiertage extends utils.Adapter {
 
     getAdvent4(year) {
         // 4th advent (sunday before first christmas day)
-        const newYear = new Date(year, 0, 1);
-        const christmas1 = new Date(year, 11, 25, 12, 0, 0);
-        const advent4date = new Date(
-            christmas1.getTime() - (!christmas1.getDay() ? 7 : christmas1.getDay()) * ONE_DAY_MS,
-        );
-        return Math.ceil((advent4date.setHours(0, 0, 0, 0) - newYear.getTime()) / ONE_DAY_MS + 1);
+        return this.getDayOfYear(year, 11, 25) - (new Date(year, 11, 25).getDay() || 7);
     }
 
     onUnload(callback) {

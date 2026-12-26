@@ -1,30 +1,192 @@
 'use strict';
 
+const assert = require('node:assert/strict');
+const Module = /** @type {any} */ (require('node:module'));
+const { mock } = require('node:test');
+const { afterEach, describe, it } = require('mocha');
+const { holidays } = require('./admin/holidays');
+
+// Minimal adapter that only keeps the written states, so no js-controller is needed
+class AdapterMock {
+    constructor() {
+        this.config = {};
+        this.states = {};
+        this.log = { debug() {}, info() {}, warn() {}, error() {} };
+    }
+    on() {}
+    async setState(id, state, ack) {
+        const { val, ack: isAck } = state && typeof state === 'object' ? state : { val: state, ack };
+        assert.equal(isAck, true, `${id} must be written with ack`);
+        this.states[id] = val;
+    }
+    formatDate(date) {
+        const pad = n => String(n).padStart(2, '0');
+        return `${pad(date.getDate())}.${pad(date.getMonth() + 1)}.${date.getFullYear()}`;
+    }
+}
+
+function loadAdapter() {
+    const load = Module._load;
+    Module._load = function (request, ...args) {
+        return request === '@iobroker/adapter-core' ? { Adapter: AdapterMock } : load.call(this, request, ...args);
+    };
+    try {
+        return require('./main');
+    } finally {
+        Module._load = load;
+    }
+}
+
+const createAdapter = /** @type {any} */ (loadAdapter());
+const defaults = Object.keys(holidays).filter(key => holidays[key].enabled);
+
 /**
- * This is a dummy TypeScript test file using chai and mocha
- *
- * It's automatically excluded from npm and its build output is excluded from both git and npm.
- * It is advised to test all your modules with accompanying *.test.js-files
+ * Run the adapter on a date (local time) with only the given holidays enabled and return the states
  */
+async function runOn(date, enabled, lang = 'de') {
+    mock.timers.reset();
+    mock.timers.enable({ apis: ['Date'], now: new Date(`${date}T00:00:05`) });
+    const adapter = createAdapter();
+    adapter.lang = lang;
+    for (const key of Object.keys(holidays)) {
+        adapter.config[`enable_${key}`] = enabled.includes(key);
+    }
+    await adapter.checkHolidays();
+    return adapter.states;
+}
 
-// tslint:disable:no-unused-expression
+describe('feiertage', () => {
+    const timeZone = process.env.TZ;
 
-const { expect } = require('chai');
-// import { functionToTest } from "./moduleToTest";
-
-describe('module to test => function to test', () => {
-    // initializing logic
-    const expected = 5;
-
-    it(`should return ${expected}`, () => {
-        const result = 5;
-        // assign result a value from functionToTest
-        expect(result).to.equal(expected);
-        // or using the should() syntax
-        result.should.equal(expected);
+    afterEach(() => {
+        mock.timers.reset();
+        if (timeZone === undefined) {
+            delete process.env.TZ;
+        } else {
+            process.env.TZ = timeZone;
+        }
     });
-    // ... more tests => it
 
+    describe('year change', () => {
+        for (const year of [2024, 2025, 2026, 2027]) {
+            it(`finds New Year's Day from Dec 30, ${year} to Jan 2, ${year + 1}`, async () => {
+                let states = await runOn(`${year}-12-30`, ['neujahr']);
+                assert.equal(states['morgen.boolean'], false);
+                assert.equal(states['uebermorgen.boolean'], true);
+                assert.equal(states['uebermorgen.Name'], 'Neujahr');
+                assert.equal(states['aftertomorrow.boolean'], true);
+                assert.equal(states['naechster.Dauer'], 2);
+                assert.equal(states['naechster.Datum'], `01.01.${year + 1}`);
+
+                states = await runOn(`${year}-12-31`, ['neujahr']);
+                assert.equal(states['morgen.Name'], 'Neujahr');
+                assert.equal(states['uebermorgen.boolean'], false);
+
+                states = await runOn(`${year + 1}-01-01`, ['neujahr']);
+                assert.equal(states['heute.Name'], 'Neujahr');
+                assert.equal(states['today.boolean'], true);
+                assert.equal(states['naechster.Datum'], `01.01.${year + 2}`);
+
+                states = await runOn(`${year + 1}-01-02`, ['neujahr']);
+                assert.equal(states['heute.boolean'], false);
+            });
+        }
+
+        it('uses Easter of the next year for the next holiday', async () => {
+            const states = await runOn('2026-04-04', ['karfreitag']);
+            assert.equal(states['naechster.Name'], 'Karfreitag');
+            assert.equal(states['naechster.Datum'], '26.03.2027');
+            assert.equal(states['naechster.Dauer'], 356);
+        });
+
+        it('uses the leap year of the next year for the next holiday', async () => {
+            const states = await runOn('2027-05-02', ['maifeiertag']);
+            assert.equal(states['next.date'], '01.05.2028');
+            assert.equal(states['next.duration'], 365);
+        });
+    });
+
+    describe('movable holidays', () => {
+        const dates = {
+            2024: {
+                rosenmontag: '02-12',
+                ostersonntag: '03-31',
+                muttertag: '05-12',
+                advent1: '12-01',
+                advent4: '12-22',
+            },
+            2025: {
+                rosenmontag: '03-03',
+                ostersonntag: '04-20',
+                muttertag: '05-11',
+                advent1: '11-30',
+                advent4: '12-21',
+            },
+            2026: {
+                rosenmontag: '02-16',
+                ostersonntag: '04-05',
+                muttertag: '05-10',
+                advent1: '11-29',
+                advent4: '12-20',
+            },
+            // Dec 25 is a Sunday
+            2033: {
+                rosenmontag: '02-28',
+                ostersonntag: '04-17',
+                muttertag: '05-08',
+                advent1: '11-27',
+                advent4: '12-18',
+            },
+        };
+        for (const [year, days] of Object.entries(dates)) {
+            it(`are on the right day in ${year}`, async () => {
+                for (const [key, day] of Object.entries(days)) {
+                    const states = await runOn(`${year}-${day}`, [key]);
+                    assert.equal(states['heute.boolean'], true, `${key} on ${year}-${day}`);
+                }
+            });
+        }
+    });
+
+    describe('time zones', () => {
+        for (const zone of ['Europe/Berlin', 'UTC', 'Australia/Sydney', 'America/New_York']) {
+            it(`calculates the same days in ${zone}`, async () => {
+                process.env.TZ = zone;
+                for (const date of ['2026-05-01', '2026-10-03', '2026-12-25']) {
+                    const states = await runOn(date, ['maifeiertag', 'einheitstag', 'weihnachtstag1']);
+                    assert.equal(states['heute.boolean'], true, date);
+                }
+            });
+        }
+    });
+
+    describe('names', () => {
+        it('falls back to English if there is no text for the language', async () => {
+            for (const lang of ['fr', 'it', 'es', 'pl', 'nl', 'pt', 'uk', 'zh-cn']) {
+                const states = await runOn('2026-12-31', ['neujahr'], lang);
+                assert.equal(states['tomorrow.name'], holidays.neujahr.en);
+                assert.equal(states['morgen.Name'], 'Neujahr');
+            }
+        });
+
+        it('never contains "undefined"', async () => {
+            for (const lang of ['de', 'en', 'ru', 'fr']) {
+                for (const key of Object.keys(holidays)) {
+                    const states = await runOn('2026-06-15', [key], lang);
+                    assert.ok(states['next.name'] && !states['next.name'].includes('undefined'), `${key} in ${lang}`);
+                }
+            }
+        });
+    });
+
+    describe('settings', () => {
+        it('clears all states if no holiday is enabled', async () => {
+            const written = Object.keys(await runOn('2026-12-31', defaults)).sort();
+            const states = await runOn('2026-12-31', []);
+            assert.deepEqual(Object.keys(states).sort(), written);
+            for (const [id, val] of Object.entries(states)) {
+                assert.ok(!val, `${id} is ${val}`);
+            }
+        });
+    });
 });
-
-// ... more test suites => describe
