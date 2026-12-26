@@ -5,12 +5,9 @@
 [![Downloads](https://img.shields.io/npm/dm/iobroker.feiertage.svg)](https://www.npmjs.com/package/iobroker.feiertage)
 [![NPM](https://nodei.co/npm/iobroker.feiertage.png?downloads=true)](https://nodei.co/npm/iobroker.feiertage/)
 
-**Tests:**
+**Tests:** [![Test and Release](https://github.com/iobroker-community-adapters/ioBroker.feiertage/actions/workflows/test-and-release.yml/badge.svg)](https://github.com/iobroker-community-adapters/ioBroker.feiertage/actions/workflows/test-and-release.yml)
 
-Linux/Mac: [![Travis-CI](http://img.shields.io/travis/iobroker-community-adapters/ioBroker.feiertage/master.svg)](https://travis-ci.org/iobroker-community-adapters/ioBroker.feiertage)
-
-Windows: [![AppVeyor](https://ci.appveyor.com/api/projects/status/github/iobroker-community-adapters/ioBroker.feiertage?branch=master&svg=true)](https://ci.appveyor.com/project/iobroker-community-adapters/ioBroker-feiertage/)
-
+This adapter shows whether today, tomorrow or the day after tomorrow is a holiday in Germany, Austria, Switzerland or Italy, and when the next one is. You choose the holidays in the settings. They are calculated locally, without any online service.
 
 ## Documentation
 :de: [Dokumentation](/docs/de/doc_feiertage_de.md)
@@ -35,6 +32,7 @@ Windows: [![AppVeyor](https://ci.appveyor.com/api/projects/status/github/iobroke
 
 ### **WORK IN PROGRESS**
 - (copilot) Adapter requires node.js >= 22.19.0 now
+- (Schimi1983) All states have a valid role now. The unit of the days until the next holiday is "d" instead of "Tage" and "days" [#477]
 <!--
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
