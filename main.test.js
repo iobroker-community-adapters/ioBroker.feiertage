@@ -11,6 +11,7 @@ class AdapterMock {
     constructor() {
         this.config = {};
         this.states = {};
+        this.msPerState = 0;
         this.log = { debug() {}, info() {}, warn() {}, error() {} };
     }
     on() {}
@@ -18,6 +19,7 @@ class AdapterMock {
         const { val, ack: isAck } = state && typeof state === 'object' ? state : { val: state, ack };
         assert.equal(isAck, true, `${id} must be written with ack`);
         this.states[id] = val;
+        mock.timers.tick(this.msPerState);
     }
     formatDate(date) {
         const pad = n => String(n).padStart(2, '0');
@@ -43,11 +45,12 @@ const defaults = Object.keys(holidays).filter(key => holidays[key].enabled);
 /**
  * Run the adapter on a date (local time) with only the given holidays enabled and return the states
  */
-async function runOn(date, enabled, lang = 'de') {
+async function runOn(date, enabled, lang = 'de', time = '00:00:05', msPerState = 0) {
     mock.timers.reset();
-    mock.timers.enable({ apis: ['Date'], now: new Date(`${date}T00:00:05`) });
+    mock.timers.enable({ apis: ['Date'], now: new Date(`${date}T${time}`) });
     const adapter = createAdapter();
     adapter.lang = lang;
+    adapter.msPerState = msPerState;
     for (const key of Object.keys(holidays)) {
         adapter.config[`enable_${key}`] = enabled.includes(key);
     }
@@ -106,12 +109,21 @@ describe('feiertage', () => {
         });
     });
 
+    it('uses one date for all states if the run crosses midnight', async () => {
+        const states = await runOn('2026-12-31', ['neujahr', 'silvester'], 'de', '23:59:59.980', 5);
+        assert.equal(states['heute.Name'], 'Silvester');
+        assert.equal(states['morgen.Name'], 'Neujahr');
+        assert.equal(states['naechster.Datum'], '01.01.2027');
+        assert.equal(states['naechster.Dauer'], 1);
+    });
+
     describe('movable holidays', () => {
         const dates = {
             2024: {
                 rosenmontag: '02-12',
                 ostersonntag: '03-31',
                 muttertag: '05-12',
+                erntedankfest: '10-06',
                 advent1: '12-01',
                 advent4: '12-22',
             },
@@ -119,6 +131,7 @@ describe('feiertage', () => {
                 rosenmontag: '03-03',
                 ostersonntag: '04-20',
                 muttertag: '05-11',
+                erntedankfest: '10-05',
                 advent1: '11-30',
                 advent4: '12-21',
             },
@@ -126,6 +139,7 @@ describe('feiertage', () => {
                 rosenmontag: '02-16',
                 ostersonntag: '04-05',
                 muttertag: '05-10',
+                erntedankfest: '10-04',
                 advent1: '11-29',
                 advent4: '12-20',
             },
@@ -134,6 +148,7 @@ describe('feiertage', () => {
                 rosenmontag: '02-28',
                 ostersonntag: '04-17',
                 muttertag: '05-08',
+                erntedankfest: '10-02',
                 advent1: '11-27',
                 advent4: '12-18',
             },
@@ -167,6 +182,13 @@ describe('feiertage', () => {
                 assert.equal(states['tomorrow.name'], holidays.neujahr.en);
                 assert.equal(states['morgen.Name'], 'Neujahr');
             }
+        });
+
+        it('adds the comment in the language of the name', async () => {
+            const { de, comment_de, en, comment_en } = holidays.dreikoenige;
+            const states = await runOn('2026-01-06', ['dreikoenige'], 'fr');
+            assert.equal(states['heute.Name'], `${de} ${comment_de}`);
+            assert.equal(states['today.name'], `${en} ${comment_en}`);
         });
 
         it('never contains "undefined"', async () => {

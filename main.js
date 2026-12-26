@@ -15,6 +15,7 @@ class Feiertage extends utils.Adapter {
         });
 
         this.lang = 'de';
+        this.today = new Date();
 
         this.on('ready', this.onReady.bind(this));
         this.on('unload', this.onUnload.bind(this));
@@ -33,6 +34,9 @@ class Feiertage extends utils.Adapter {
 
     // check the holidays
     async checkHolidays() {
+        // One reference date for the whole run, so all states fit together even if the run crosses midnight
+        this.today = new Date();
+
         if (!this.readSettings()) {
             this.log.warn('No holiday is enabled');
             await this.clearStates();
@@ -102,8 +106,7 @@ class Feiertage extends utils.Adapter {
      * @param {number} days - days from today
      */
     getDateInDays(days) {
-        const now = new Date();
-        return new Date(now.getFullYear(), now.getMonth(), now.getDate() + days, 12);
+        return new Date(this.today.getFullYear(), this.today.getMonth(), this.today.getDate() + days, 12);
     }
 
     /**
