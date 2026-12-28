@@ -8,10 +8,6 @@
         // the compilation is configured in tsconfig.build.json
         "noEmit": true,
 
-        // admin/holidays.js is shared with the settings page: use its types, but do not check it
-        "allowJs": true,
-        "checkJs": false,
-
         "noEmitOnError": true,
         "outDir": "./build/",
         "removeComments": false,

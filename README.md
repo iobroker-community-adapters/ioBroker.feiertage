@@ -7,26 +7,51 @@
 
 **Tests:** [![Test and Release](https://github.com/iobroker-community-adapters/ioBroker.feiertage/actions/workflows/test-and-release.yml/badge.svg)](https://github.com/iobroker-community-adapters/ioBroker.feiertage/actions/workflows/test-and-release.yml)
 
-This adapter shows whether today, tomorrow or the day after tomorrow is a holiday in Germany, Austria, Switzerland or Italy, and when the next one is. You choose the holidays in the settings. They are calculated locally, without any online service.
+This adapter shows whether today, tomorrow or the day after tomorrow is a holiday in Germany, Austria, Switzerland or Italy, and when the next one is. This way, alarm clocks, heating or shutters can behave differently on holidays than on working days. All days are calculated locally, without any online service or account.
 
 ## Documentation
-:de: [Dokumentation](/docs/de/doc_feiertage_de.md)
 
-:uk: [Documentation](/docs/en/doc_feiertage_en.md)
+- :de: [Anleitung auf Deutsch](docs/de/doc_feiertage_de.md)
+- :uk: [User guide in English](docs/en/doc_feiertage_en.md)
 
-:ru: [Документация](/docs/en/doc_feiertage_en.md)
+## Setup
 
-:portugal: [Documentação](/docs/en/doc_feiertage_en.md)
+1. Click **Adapters** in the admin and search for "feiertage". On the tile **feiertage**, click the three dots and then the plus sign. This adds an instance and opens its settings.
+2. Tick all days that should count as holidays, and remove the tick from the other days.
+3. Save. The states are updated at once and then every night.
 
-:netherlands: [Documentatie](/docs/en/doc_feiertage_en.md)
+The wrench under **Instances** opens the settings again later.
 
-:fr: [Documentation](/docs/en/doc_feiertage_en.md)
+Please check the preselection: Ascension of Christ, Christmas Day and many regional holidays, such as Corpus Christi, are not ticked at first, and some ticked days, such as Rose Monday, are not public holidays. The user guide shows [which holidays apply where you live](docs/en/doc_feiertage_en.md#which-holidays-apply-where-i-live), with tables for Germany, Austria, Switzerland and Italy.
 
-:it: [Documentazione](/docs/en/doc_feiertage_en.md)
+![Settings](docs/en/img/settings.png)
 
-:es: [Documentación](/docs/en/doc_feiertage_en.md)
+## States
 
-:poland: [Dokumentacja](/docs/en/doc_feiertage_en.md)
+Every value exists with an English and with a German ID.
+
+| State                   | German ID             | Type    | Description                                                            |
+|-------------------------|-----------------------|---------|------------------------------------------------------------------------|
+| `today.boolean`         | `heute.boolean`       | boolean | `true` if today is a holiday, otherwise `false`                        |
+| `today.name`            | `heute.Name`          | string  | Name of the holiday, empty on other days                               |
+| `tomorrow.boolean`      | `morgen.boolean`      | boolean | `true` if tomorrow is a holiday, otherwise `false`                     |
+| `tomorrow.name`         | `morgen.Name`         | string  | Name of the holiday, empty on other days                               |
+| `aftertomorrow.boolean` | `uebermorgen.boolean` | boolean | `true` if the day after tomorrow is a holiday, otherwise `false`       |
+| `aftertomorrow.name`    | `uebermorgen.Name`    | string  | Name of the holiday, empty on other days                               |
+| `next.name`             | `naechster.Name`      | string  | Name of the next holiday, not counting today                           |
+| `next.date`             | `naechster.Datum`     | string  | Date of the next holiday in the format of the ioBroker system settings |
+| `next.duration`         | `naechster.Dauer`     | number  | Number of days until the next holiday                                  |
+
+The states with a German ID always contain the German holiday name. The others use the system language if it is German, English or Russian, otherwise English.
+
+## Good to know
+
+- The adapter starts once a day at midnight, after the settings were saved and after a restart of ioBroker. It writes the states and stops again, so it is normal that the instance is not running the rest of the day.
+- Some names contain an addition in brackets, for example `Epiphany (BW, BY, ST)`. The option "Hide additions in brackets" removes it.
+- If two ticked days are on the same date, only one name is shown.
+- If no day is ticked, the names and dates are empty and the number of days is `null`.
+- For a second selection of days, add another instance.
+- You cannot add your own days. If a day is missing, please open an [issue](https://github.com/iobroker-community-adapters/ioBroker.feiertage/issues).
 
 ## Changelog
 
@@ -34,6 +59,11 @@ This adapter shows whether today, tomorrow or the day after tomorrow is a holida
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+- (Schimi1983) New settings page in all languages: the days are sorted by topic and show when they are and where they are valid [#435, #276, #171]
+- (Schimi1983) New option to hide the additions in brackets in the holiday names [#188]
+- (Schimi1983) The user guides in German and English have been rewritten
+
 ### 1.6.0 (2027-01-01)
 - (copilot) Adapter requires node.js >= 22.22.2 now
 - (Schimi1983) The adapter is written in TypeScript now. It can only be installed from npm, no longer directly from GitHub

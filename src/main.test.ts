@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
 import Module from 'node:module';
+import { join } from 'node:path';
 import { mock } from 'node:test';
 import { holidays } from './lib/holidays';
 
@@ -49,6 +51,63 @@ function loadAdapter(): () => TestAdapter {
 }
 
 const createAdapter = loadAdapter();
+
+// Names in the states: German | Russian | English. Scripts and other adapters compare them, so they must not change.
+const names = `
+neujahr | Neujahr | Новый Год | New Year's Day
+dreikoenige | Heilige Drei Könige (BW, BY, ST) | День трёх Королей (BW, BY, ST) | Epiphany (BW, BY, ST)
+weiberfastnacht | Weiberfastnacht | ба́бий четве́рг | Old Maids' Day
+wfbrueckentag | Brückentag nach Weiberfastnacht | Bridge Day after holiday | Bridge Day after holiday
+rosenmontag | Rosenmontag | Розовый понедельник | Rose Monday
+faschingsdienstag | Faschingsdienstag | ??? | Mardi Gras
+aschermittwoch | Aschermittwoch | Пе́пельная среда́ | Ash Wednesday
+valentinstag | Valentinstag | Валенти́нов день | Valentine's Day
+weltfrauentag | Weltfrauentag | междунаро́дный же́нский день | International Women's Day
+palmsonntag | Palmsonntag | Ве́рбное Воскресе́нье | Palm Sunday
+gruendonnerstag | Gründonnerstag | Вели́кий четве́рг | Holy Thursday
+karfreitag | Karfreitag | Великая пятница | Good Friday
+ostersonntag | Ostersonntag | Католическая пасха - Воскресение | Easter Sunday
+ostermontag | Ostermontag | Католическая пасха - Понедельник | Easter Monday
+itatderbefreiung | Tag der Befreiung in Italien | день освобождения (Италия) | Liberation Day Italy
+walpurgisnacht | Walpurgisnacht | ??? | Walpurgis Night
+maifeiertag | Tag der Arbeit | День Труда | Labour Day
+tderbefreiung | Tag der Befreiung (neue Bundesländer) | день освобождения (новые федеральные страны) | Liberation Day (new federal countries)
+chimmelfahrt | Christi Himmelfahrt (Vatertag) | Католическое Вознесение  | Ascension of Christ
+chbrueckentag | Brückentag nach Chr. Himmelfahrt | Bridge Day after holiday | Bridge Day after holiday
+muttertag | Muttertag | День ма́тери | Mother's Day
+kindertag | Kindertag | ??? | Kid's Day
+itanationalday | Tag der Republik in Italien | Национальный день Италии | National Day Italy
+pfingstsonntag | Pfingstsonntag | Католическая Троица - Воскресение | Whitsunday
+pfingstmontag | Pfingstmontag | Католическая Троица - Понедельник | Whit Monday
+siebenschlaefer | Siebenschläfertag | сеногно́й | St Swtithin's Day
+fronleichnam | Fronleichnam (BW, BY, HE, NW, RP, SL(SN, TH nicht überall)) | Праздник Тела и Крови Христовых (BW, BY, HE, NW, RP, SL(SN, TH не везде)) | Corpus Christi (BW, BY, HE, NW, RP, SL(SN, TH not everywhere))
+flbrueckentag | Brückentag nach Fronleichnam | Bridge Day after holiday | Bridge Day after holiday
+suinationaltag | Nationalfeiertag in der Schweiz | национальный праздник в швейцарии | National Day Switzerland
+friedensfest | Friedensfest | ??? | Peace Festival
+mhimmelfahrt | Mariä Himmelfahrt (BY (nicht überall), SL) | Вознесение Девы Марии | Assumption of Mary (BY (not everywhere), SL)
+wkinder | Weltkindertag (Thüringen) | Всемирный день защиты детей (Тюрингия) | World Children's Day (Thuringia)
+michaelistag | Michaelistag | ??? | Michaelmas
+erntedankfest | Erntedankfest | пра́здник урожа́я | Harvest festival
+einheitstag | Tag der deutschen Einheit | День объединения Германии | Day of German unity
+autnationaltag | Nationalfeiertag in Österreich | Австрийский национальный день | National Day Austria
+reformationstag | Reformationstag (BB, HB, HH, MV, NI, SN, SH, ST, TH) | День Реформации (Хэллоуин) (BB, HB, HH, MV, NI, SN, SH, ST, TH) | Reformation Day (BB, HB, HH, MV, NI, SN, SH, ST, TH)
+allerheiligen | Allerheiligen (BW, BY, NW, RP, SL) | День всех святых (Хэллоуин) (BW, BY, NW, RP, SL) | All Saints' Day (BW, BY, NW, RP, SL)
+allerseelen | Allerseelen | День Всех Душ | All Souls' Day
+martinstag | Martinstag | ??? | Saint Martin's Day
+volkstrauertag | Volkstrauertag | ??? | Remembrance Day
+bussbettag | Buß- und Bettag (Sachsen) | день покая́ния и моли́твы (SN) | Penance Day (Saxony)
+totensonntag | Totensonntag | ??? | Sunday of the Dead
+nikolaustag | Nikolaustag | День Свято́го Никола́я | St Nicholas' Day
+mempfaengnis | Mariä Empfängnis | Праздник Непорочного Зачатия | Feast of the Immaculate Conception
+advent1 | 1. Advent | 1. адве́нт | 1st Advent
+advent2 | 2. Advent | 2. адве́нт | 2nd Advent
+advent3 | 3. Advent | 3. адве́нт | 3rd Advent
+advent4 | 4. Advent | 4. адве́нт | 4th Advent
+heiligabend | Heiligabend | Католическое Рождество | Christmas Eve
+weihnachtstag1 | 1. Weihnachtstag | Католическое Рождество - Первый день | Christmas Day
+weihnachtstag2 | 2. Weihnachtstag | Католическое Рождество - Второй день | 2nd Christmas Day
+silvester | Silvester | Новый год | New Year's Eve
+`;
 const defaults = Object.keys(holidays).filter(key => holidays[key].enabled);
 
 /**
@@ -59,8 +118,16 @@ const defaults = Object.keys(holidays).filter(key => holidays[key].enabled);
  * @param lang - system language
  * @param time - time of the start
  * @param msPerState - time that passes with each written state
+ * @param hideComments - setting "Hide additions in brackets"
  */
-async function runOn(date: string, enabled: string[], lang = 'de', time = '00:00:05', msPerState = 0): Promise<States> {
+async function runOn(
+    date: string,
+    enabled: string[],
+    lang = 'de',
+    time = '00:00:05',
+    msPerState = 0,
+    hideComments = false,
+): Promise<States> {
     mock.timers.reset();
     mock.timers.enable({ apis: ['Date'], now: new Date(`${date}T${time}`) });
     const adapter = createAdapter();
@@ -69,8 +136,23 @@ async function runOn(date: string, enabled: string[], lang = 'de', time = '00:00
     for (const key of Object.keys(holidays)) {
         adapter.config[`enable_${key}`] = enabled.includes(key);
     }
+    adapter.config.hideComments = hideComments;
     await adapter.checkHolidays();
     return adapter.states;
+}
+
+/** Element of the settings page */
+interface PageItem {
+    type: string;
+    title?: string;
+    label?: string;
+    text?: string;
+    help?: string;
+    href?: string;
+}
+
+function readJson(file: string): any {
+    return JSON.parse(readFileSync(join(__dirname, '..', file), 'utf8'));
 }
 
 describe('feiertage', () => {
@@ -190,6 +272,34 @@ describe('feiertage', () => {
         }
     });
 
+    describe('compatibility', () => {
+        it('writes exactly the states of io-package.json with the right type', async () => {
+            const objects: ioBroker.StateObject[] = readJson('io-package.json').instanceObjects;
+            const expected = objects
+                .filter(({ type }) => type === 'state')
+                .map(({ _id, common }) => `${_id}: ${common.type}`);
+            const states = await runOn('2026-12-31', defaults);
+            assert.deepEqual(
+                Object.entries(states)
+                    .map(([id, val]) => `${id}: ${typeof val}`)
+                    .sort(),
+                expected.sort(),
+            );
+        });
+
+        it('has the known name of each holiday', async () => {
+            const written: string[] = [];
+            for (const key of Object.keys(holidays)) {
+                const de = await runOn('2026-06-15', [key], 'de');
+                const en = await runOn('2026-06-15', [key], 'en');
+                const ru = await runOn('2026-06-15', [key], 'ru');
+                assert.equal(en['naechster.Name'], de['next.name']);
+                written.push([key, de['next.name'], ru['next.name'], en['next.name']].join(' | '));
+            }
+            assert.deepEqual(written, names.trim().split('\n'));
+        });
+    });
+
     describe('names', () => {
         it('falls back to English if there is no text for the language', async () => {
             for (const lang of ['fr', 'it', 'es', 'pl', 'nl', 'pt', 'uk', 'zh-cn']) {
@@ -215,6 +325,29 @@ describe('feiertage', () => {
                 }
             }
         });
+
+        it('have no text in brackets with "hideComments"', async () => {
+            const run = (date: string, key: string, lang: string): Promise<States> =>
+                runOn(date, [key], lang, undefined, undefined, true);
+
+            let states = await run('2026-01-05', 'dreikoenige', 'en');
+            assert.equal(states['morgen.Name'], 'Heilige Drei Könige');
+            assert.equal(states['tomorrow.name'], 'Epiphany');
+            assert.equal(states['naechster.Name'], 'Heilige Drei Könige');
+            assert.equal(states['next.name'], 'Epiphany');
+
+            // the addition contains brackets itself
+            states = await run('2026-06-04', 'fronleichnam', 'de');
+            assert.equal(states['heute.Name'], 'Fronleichnam');
+
+            for (const lang of ['de', 'en', 'ru', 'fr']) {
+                for (const key of Object.keys(holidays)) {
+                    const name = String((await run('2026-06-15', key, lang))['next.name']);
+                    const fullName = String((await runOn('2026-06-15', [key], lang))['next.name']);
+                    assert.ok(name && !/[()]/.test(name) && fullName.startsWith(name), `${key} in ${lang}: ${name}`);
+                }
+            }
+        });
     });
 
     describe('settings', () => {
@@ -226,5 +359,120 @@ describe('feiertage', () => {
                 assert.ok(!val, `${id} is ${val}`);
             }
         });
+    });
+
+    describe('settings page', () => {
+        const items: Record<string, PageItem> = readJson('admin/jsonConfig.json').items;
+        const native: Record<string, boolean> = readJson('io-package.json').native;
+        const holidayIds = Object.keys(items).filter(id => id.startsWith('enable_'));
+        const languages = ['en', 'de', 'ru', 'pt', 'nl', 'fr', 'it', 'es', 'pl', 'uk', 'zh-cn'];
+
+        /**
+         * Date of a holiday and the days until then. On Dec 31 the next one is always in the following year.
+         *
+         * @param id - id of the checkbox
+         * @param year - full year
+         */
+        async function getDate(id: string, year = 2027): Promise<{ date: Date; day: number }> {
+            const states = await runOn(`${year - 1}-12-31`, [id.replace('enable_', '')]);
+            const [day, month] = String(states['next.date']).split('.').map(Number);
+            return { date: new Date(year, month - 1, day), day: Number(states['next.duration']) };
+        }
+
+        it('has exactly one checkbox for each holiday', () => {
+            const expected = Object.keys(holidays).map(key => `enable_${key}`);
+            assert.deepEqual([...holidayIds].sort(), expected.sort());
+            for (const id of [...holidayIds, 'hideComments']) {
+                assert.equal(items[id].type, 'checkbox', id);
+            }
+        });
+
+        it('has the defaults of the holiday list', () => {
+            const expected = Object.keys(holidays).map(key => [`enable_${key}`, defaults.includes(key)]);
+            assert.deepEqual(native, { ...Object.fromEntries(expected), hideComments: false });
+        });
+
+        it('has all texts in all languages', () => {
+            const files = readdirSync(join(__dirname, '../admin/i18n')).sort();
+            assert.deepEqual(files, languages.map(lang => `${lang}.json`).sort());
+
+            const used = new Set(Object.values(items).flatMap(item => [item.title, item.label, item.text, item.help]));
+            used.delete(undefined);
+            for (const file of files) {
+                const texts: Record<string, string> = readJson(`admin/i18n/${file}`);
+                assert.deepEqual(Object.keys(texts).sort(), [...used].sort(), file);
+                assert.ok(!Object.values(texts).includes(''), file);
+            }
+        });
+
+        it('links to a heading of the German and of the English guide', () => {
+            const links = [...items._guide.href!.matchAll(/'([^'#]+)#([^']+)'/g)];
+            assert.deepEqual(
+                links.map(([, file]) => file),
+                ['de/doc_feiertage_de.md', 'en/doc_feiertage_en.md'],
+            );
+            for (const [, file, anchor] of links) {
+                const headings = readFileSync(join(__dirname, '../docs', file), 'utf8').match(/^#+ .+$/gm) ?? [];
+                // GitHub makes the anchor of a heading in this way
+                const anchors = headings.map(heading =>
+                    heading
+                        .replace(/^#+ /, '')
+                        .toLowerCase()
+                        .replace(/[^\p{L}\p{N} -]/gu, '')
+                        .replace(/ /g, '-'),
+                );
+                assert.ok(anchors.includes(anchor), `${file}#${anchor}`);
+            }
+        });
+
+        it('shows the days of each group in calendar order', async () => {
+            let lastDay = 0;
+            for (const [id, { type }] of Object.entries(items)) {
+                if (type === 'header') {
+                    lastDay = 0;
+                }
+                if (holidayIds.includes(id)) {
+                    const { day } = await getDate(id);
+                    assert.ok(day >= lastDay, `${id} is not in calendar order`);
+                    lastDay = day;
+                }
+            }
+        });
+
+        for (const lang of languages) {
+            it(`shows the right date or weekday and month under each day in ${lang}`, async () => {
+                // "en" alone would be the American "January 1"
+                const locale = lang === 'en' ? 'en-GB' : lang;
+                // "1er janvier" and "1° gennaio" are the same as "1 ...", and so are all kinds of apostrophes
+                const plain = (text: string): string =>
+                    text
+                        .toLowerCase()
+                        .replace(/^1(er|°|º) /, '1 ')
+                        .replace(/[ʼ’]/g, "'");
+                const texts: Record<string, string> = readJson(`admin/i18n/${lang}.json`);
+
+                for (const id of holidayIds) {
+                    const { offset } = holidays[id.replace('enable_', '')];
+                    const { date } = await getDate(id);
+                    const shown = plain(texts[items[id].help!].split(' · ')[0]);
+                    if (offset !== undefined) {
+                        const expected = plain(date.toLocaleDateString(locale, { day: 'numeric', month: 'long' }));
+                        assert.equal(shown, expected, id);
+                    } else {
+                        const weekday = plain(date.toLocaleDateString(locale, { weekday: 'long' }));
+                        assert.ok(shown.includes(weekday) && !/\d/.test(shown), `${id}: ${shown} is not on ${weekday}`);
+                        // years with an early and a late Easter and with an early and a late Advent
+                        for (const year of [2035, 2038, 2033, 2028]) {
+                            const month = plain(
+                                (await getDate(id, year)).date.toLocaleDateString(locale, { month: 'long' }),
+                            );
+                            // the ending of the month changes in a sentence in these languages
+                            const stem = ['ru', 'uk', 'pl'].includes(lang) ? month.slice(0, 3).replace('й', '') : month;
+                            assert.ok(shown.includes(stem), `${id}: ${shown} is not in ${month}`);
+                        }
+                    }
+                }
+            });
+        }
     });
 });
