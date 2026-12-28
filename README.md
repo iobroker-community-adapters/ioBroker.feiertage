@@ -34,7 +34,7 @@ This adapter shows whether today, tomorrow or the day after tomorrow is a holida
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 1.5.0 (2026-12-28)
 - (copilot) Adapter requires node.js >= 22.19.0 now
 - (Schimi1983) On the 30th of December the 1st of January is reported as the day after tomorrow again [#505]
 - (Schimi1983) The next holiday is calculated correctly if it is in the following year [#505]
@@ -60,9 +60,6 @@ This adapter shows whether today, tomorrow or the day after tomorrow is a holida
 ### 1.2.0 (2024-04-05)
 * (mcm1957) Adapter requires node.js 18 and js-controller >= 5 now
 * (mcm1957) Dependencies have been updated
-
-### 1.1.4 (2023-09-07)
-* (Quarkmax) Fixed description for Saxony from SA to SN
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 

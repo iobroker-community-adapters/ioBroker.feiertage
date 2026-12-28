@@ -1,4 +1,7 @@
 # Older changes
+## 1.1.4 (2023-09-07)
+* (Quarkmax) Fixed description for Saxony from SA to SN
+
 ## 1.1.3 (2023-08-13)
 * (mcm1957) changed: missing translations have been added
 * (mcm1957) changed: Swiss national holiday has been corrected (# 164)
