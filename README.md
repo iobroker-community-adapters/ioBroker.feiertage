@@ -17,7 +17,7 @@ This adapter shows whether today, tomorrow or the day after tomorrow is a holida
 ## Setup
 
 1. Click **Adapters** in the admin and search for "feiertage". On the tile **feiertage**, click the three dots and then the plus sign. This adds an instance and opens its settings.
-2. Tick all days that should count as holidays, and remove the tick from the other days.
+2. Tick all days that should count as holidays, and remove the tick from the other days. Click on the heading of a closed group to open it. Some days are already ticked there, too.
 3. Save. The states are updated at once and then every night.
 
 The wrench under **Instances** opens the settings again later.
@@ -60,7 +60,7 @@ The states with a German ID always contain the German holiday name. The others u
     ### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
-- (Schimi1983) New settings page in all languages: the days are sorted by topic and show when they are and where they are valid [#435, #276, #171]
+- (Schimi1983) New settings page in all languages: the days are sorted into groups that can be opened and closed, and show when they are and where they are valid [#435, #276, #171]
 - (Schimi1983) New option to hide the additions in brackets in the holiday names [#188]
 - (Schimi1983) The user guides in German and English have been rewritten
 

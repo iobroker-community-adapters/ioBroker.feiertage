@@ -6,7 +6,7 @@
             "type": "infoBox",
             "boxType": "info",
             "title": "Which days count?",
-            "text": "Tick all days that should count as holidays. Days without a tick are ignored. Please check the preselection: Ascension of Christ, Christmas Day and many holidays of single regions and countries, such as Corpus Christi, are not ticked at first, and some ticked days, such as Rose Monday, are not public holidays. It is normal that the instance is stopped: it only runs briefly, after midnight and after saving.",
+            "text": "Tick all days that should count as holidays. Days without a tick are ignored. Click on a group to open it. Ticked days also count when their group is closed. Please check the preselection: Ascension of Christ, Christmas Day and many holidays of single regions and countries, such as Corpus Christi, are not ticked at first, and some ticked days, such as Rose Monday, are not public holidays. It is normal that the instance is stopped: it only runs briefly, after midnight and after saving.",
             "xs": 12,
             "sm": 10,
             "md": 10,
@@ -125,514 +125,528 @@
             "xl": 4
         },
         "_regions": {
-            "type": "header",
-            "text": "Public holidays in some German states, Austria, Switzerland and Italy",
-            "size": 4,
+            "type": "panel",
+            "collapsable": true,
+            "label": "Public holidays in some German states, Austria, Switzerland and Italy – ${[data.enable_dreikoenige, data.enable_weltfrauentag, data.enable_fronleichnam, data.enable_friedensfest, data.enable_mhimmelfahrt, data.enable_wkinder, data.enable_reformationstag, data.enable_allerheiligen, data.enable_bussbettag].filter(Boolean).length} of 9 ticked",
+            "items": {
+                "enable_dreikoenige": {
+                    "type": "checkbox",
+                    "label": "Epiphany",
+                    "help": "6 January · Baden-Württemberg, Bavaria, Saxony-Anhalt, Austria, Switzerland (partly), Italy",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 4
+                },
+                "enable_weltfrauentag": {
+                    "type": "checkbox",
+                    "label": "International Women's Day",
+                    "help": "8 March · Berlin, Mecklenburg-Western Pomerania",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 4
+                },
+                "enable_fronleichnam": {
+                    "type": "checkbox",
+                    "label": "Corpus Christi",
+                    "help": "Thursday in May or June · Baden-Württemberg, Bavaria, Hesse, North Rhine-Westphalia, Rhineland-Palatinate, Saarland, Saxony (partly), Thuringia (partly), Austria, Switzerland (partly)",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 4
+                },
+                "enable_friedensfest": {
+                    "type": "checkbox",
+                    "label": "Peace Festival",
+                    "help": "8 August · only in the city of Augsburg (Bavaria)",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 4
+                },
+                "enable_mhimmelfahrt": {
+                    "type": "checkbox",
+                    "label": "Assumption of Mary",
+                    "help": "15 August · Bavaria (partly), Saarland, Austria, Switzerland (partly), Italy",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 4
+                },
+                "enable_wkinder": {
+                    "type": "checkbox",
+                    "label": "World Children's Day",
+                    "help": "20 September · Thuringia",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 4
+                },
+                "enable_reformationstag": {
+                    "type": "checkbox",
+                    "label": "Reformation Day",
+                    "help": "31 October · Brandenburg, Bremen, Hamburg, Mecklenburg-Western Pomerania, Lower Saxony, Saxony, Saxony-Anhalt, Schleswig-Holstein, Thuringia",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 4
+                },
+                "enable_allerheiligen": {
+                    "type": "checkbox",
+                    "label": "All Saints' Day",
+                    "help": "1 November · Baden-Württemberg, Bavaria, North Rhine-Westphalia, Rhineland-Palatinate, Saarland, Austria, Switzerland (partly), Italy",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 4
+                },
+                "enable_bussbettag": {
+                    "type": "checkbox",
+                    "label": "Day of Repentance and Prayer",
+                    "help": "Wednesday in November · Saxony",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 4
+                }
+            },
             "xs": 12,
             "sm": 12,
             "md": 12,
             "lg": 12,
             "xl": 12
-        },
-        "enable_dreikoenige": {
-            "type": "checkbox",
-            "label": "Epiphany",
-            "help": "6 January · Baden-Württemberg, Bavaria, Saxony-Anhalt, Austria, Switzerland (partly), Italy",
-            "xs": 12,
-            "sm": 6,
-            "md": 6,
-            "lg": 4,
-            "xl": 4
-        },
-        "enable_weltfrauentag": {
-            "type": "checkbox",
-            "label": "International Women's Day",
-            "help": "8 March · Berlin, Mecklenburg-Western Pomerania",
-            "xs": 12,
-            "sm": 6,
-            "md": 6,
-            "lg": 4,
-            "xl": 4
-        },
-        "enable_fronleichnam": {
-            "type": "checkbox",
-            "label": "Corpus Christi",
-            "help": "Thursday in May or June · Baden-Württemberg, Bavaria, Hesse, North Rhine-Westphalia, Rhineland-Palatinate, Saarland, Saxony (partly), Thuringia (partly), Austria, Switzerland (partly)",
-            "xs": 12,
-            "sm": 6,
-            "md": 6,
-            "lg": 4,
-            "xl": 4
-        },
-        "enable_friedensfest": {
-            "type": "checkbox",
-            "label": "Peace Festival",
-            "help": "8 August · only in the city of Augsburg (Bavaria)",
-            "xs": 12,
-            "sm": 6,
-            "md": 6,
-            "lg": 4,
-            "xl": 4
-        },
-        "enable_mhimmelfahrt": {
-            "type": "checkbox",
-            "label": "Assumption of Mary",
-            "help": "15 August · Bavaria (partly), Saarland, Austria, Switzerland (partly), Italy",
-            "xs": 12,
-            "sm": 6,
-            "md": 6,
-            "lg": 4,
-            "xl": 4
-        },
-        "enable_wkinder": {
-            "type": "checkbox",
-            "label": "World Children's Day",
-            "help": "20 September · Thuringia",
-            "xs": 12,
-            "sm": 6,
-            "md": 6,
-            "lg": 4,
-            "xl": 4
-        },
-        "enable_reformationstag": {
-            "type": "checkbox",
-            "label": "Reformation Day",
-            "help": "31 October · Brandenburg, Bremen, Hamburg, Mecklenburg-Western Pomerania, Lower Saxony, Saxony, Saxony-Anhalt, Schleswig-Holstein, Thuringia",
-            "xs": 12,
-            "sm": 6,
-            "md": 6,
-            "lg": 4,
-            "xl": 4
-        },
-        "enable_allerheiligen": {
-            "type": "checkbox",
-            "label": "All Saints' Day",
-            "help": "1 November · Baden-Württemberg, Bavaria, North Rhine-Westphalia, Rhineland-Palatinate, Saarland, Austria, Switzerland (partly), Italy",
-            "xs": 12,
-            "sm": 6,
-            "md": 6,
-            "lg": 4,
-            "xl": 4
-        },
-        "enable_bussbettag": {
-            "type": "checkbox",
-            "label": "Day of Repentance and Prayer",
-            "help": "Wednesday in November · Saxony",
-            "xs": 12,
-            "sm": 6,
-            "md": 6,
-            "lg": 4,
-            "xl": 4
         },
         "_neighbours": {
-            "type": "header",
-            "text": "More public holidays in Austria, Switzerland and Italy",
-            "size": 4,
+            "type": "panel",
+            "collapsable": true,
+            "label": "More public holidays in Austria, Switzerland and Italy – ${[data.enable_itatderbefreiung, data.enable_itanationalday, data.enable_suinationaltag, data.enable_autnationaltag, data.enable_mempfaengnis].filter(Boolean).length} of 5 ticked",
+            "items": {
+                "enable_itatderbefreiung": {
+                    "type": "checkbox",
+                    "label": "Liberation Day Italy",
+                    "help": "25 April · Italy",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 4
+                },
+                "enable_itanationalday": {
+                    "type": "checkbox",
+                    "label": "National Day Italy",
+                    "help": "2 June · Italy",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 4
+                },
+                "enable_suinationaltag": {
+                    "type": "checkbox",
+                    "label": "National Day Switzerland",
+                    "help": "1 August · Switzerland",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 4
+                },
+                "enable_autnationaltag": {
+                    "type": "checkbox",
+                    "label": "National Day Austria",
+                    "help": "26 October · Austria",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 4
+                },
+                "enable_mempfaengnis": {
+                    "type": "checkbox",
+                    "label": "Feast of the Immaculate Conception",
+                    "help": "8 December · Austria, Switzerland (partly), Italy",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 4
+                }
+            },
             "xs": 12,
             "sm": 12,
             "md": 12,
             "lg": 12,
             "xl": 12
-        },
-        "enable_itatderbefreiung": {
-            "type": "checkbox",
-            "label": "Liberation Day Italy",
-            "help": "25 April · Italy",
-            "xs": 12,
-            "sm": 6,
-            "md": 6,
-            "lg": 4,
-            "xl": 4
-        },
-        "enable_itanationalday": {
-            "type": "checkbox",
-            "label": "National Day Italy",
-            "help": "2 June · Italy",
-            "xs": 12,
-            "sm": 6,
-            "md": 6,
-            "lg": 4,
-            "xl": 4
-        },
-        "enable_suinationaltag": {
-            "type": "checkbox",
-            "label": "National Day Switzerland",
-            "help": "1 August · Switzerland",
-            "xs": 12,
-            "sm": 6,
-            "md": 6,
-            "lg": 4,
-            "xl": 4
-        },
-        "enable_autnationaltag": {
-            "type": "checkbox",
-            "label": "National Day Austria",
-            "help": "26 October · Austria",
-            "xs": 12,
-            "sm": 6,
-            "md": 6,
-            "lg": 4,
-            "xl": 4
-        },
-        "enable_mempfaengnis": {
-            "type": "checkbox",
-            "label": "Feast of the Immaculate Conception",
-            "help": "8 December · Austria, Switzerland (partly), Italy",
-            "xs": 12,
-            "sm": 6,
-            "md": 6,
-            "lg": 4,
-            "xl": 4
         },
         "_carnival": {
-            "type": "header",
-            "text": "Carnival (not public holidays)",
-            "size": 4,
+            "type": "panel",
+            "collapsable": true,
+            "label": "Carnival (not public holidays) – ${[data.enable_weiberfastnacht, data.enable_rosenmontag, data.enable_faschingsdienstag, data.enable_aschermittwoch].filter(Boolean).length} of 4 ticked",
+            "items": {
+                "enable_weiberfastnacht": {
+                    "type": "checkbox",
+                    "label": "Women's Carnival Day",
+                    "help": "Thursday in February or March",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 4
+                },
+                "enable_rosenmontag": {
+                    "type": "checkbox",
+                    "label": "Rose Monday",
+                    "help": "Monday in February or March",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 4
+                },
+                "enable_faschingsdienstag": {
+                    "type": "checkbox",
+                    "label": "Mardi Gras",
+                    "help": "Tuesday in February or March",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 4
+                },
+                "enable_aschermittwoch": {
+                    "type": "checkbox",
+                    "label": "Ash Wednesday",
+                    "help": "Wednesday in February or March",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 4
+                }
+            },
             "xs": 12,
             "sm": 12,
             "md": 12,
             "lg": 12,
             "xl": 12
-        },
-        "enable_weiberfastnacht": {
-            "type": "checkbox",
-            "label": "Women's Carnival Day",
-            "help": "Thursday in February or March",
-            "xs": 12,
-            "sm": 6,
-            "md": 6,
-            "lg": 4,
-            "xl": 4
-        },
-        "enable_rosenmontag": {
-            "type": "checkbox",
-            "label": "Rose Monday",
-            "help": "Monday in February or March",
-            "xs": 12,
-            "sm": 6,
-            "md": 6,
-            "lg": 4,
-            "xl": 4
-        },
-        "enable_faschingsdienstag": {
-            "type": "checkbox",
-            "label": "Mardi Gras",
-            "help": "Tuesday in February or March",
-            "xs": 12,
-            "sm": 6,
-            "md": 6,
-            "lg": 4,
-            "xl": 4
-        },
-        "enable_aschermittwoch": {
-            "type": "checkbox",
-            "label": "Ash Wednesday",
-            "help": "Wednesday in February or March",
-            "xs": 12,
-            "sm": 6,
-            "md": 6,
-            "lg": 4,
-            "xl": 4
         },
         "_church": {
-            "type": "header",
-            "text": "Church days (mostly not public holidays)",
-            "size": 4,
+            "type": "panel",
+            "collapsable": true,
+            "label": "Church days (mostly not public holidays) – ${[data.enable_palmsonntag, data.enable_gruendonnerstag, data.enable_ostersonntag, data.enable_pfingstsonntag, data.enable_michaelistag, data.enable_erntedankfest, data.enable_allerseelen, data.enable_martinstag, data.enable_totensonntag].filter(Boolean).length} of 9 ticked",
+            "items": {
+                "enable_palmsonntag": {
+                    "type": "checkbox",
+                    "label": "Palm Sunday",
+                    "help": "Sunday in March or April",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 4
+                },
+                "enable_gruendonnerstag": {
+                    "type": "checkbox",
+                    "label": "Holy Thursday",
+                    "help": "Thursday in March or April",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 4
+                },
+                "enable_ostersonntag": {
+                    "type": "checkbox",
+                    "label": "Easter Sunday",
+                    "help": "Sunday in March or April · in Germany only the law of Brandenburg names it as a public holiday",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 4
+                },
+                "enable_pfingstsonntag": {
+                    "type": "checkbox",
+                    "label": "Whitsunday",
+                    "help": "Sunday in May or June · in Germany only the law of Brandenburg names it as a public holiday",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 4
+                },
+                "enable_michaelistag": {
+                    "type": "checkbox",
+                    "label": "Michaelmas",
+                    "help": "29 September",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 4
+                },
+                "enable_erntedankfest": {
+                    "type": "checkbox",
+                    "label": "Harvest festival",
+                    "help": "Sunday at the end of September or the beginning of October",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 4
+                },
+                "enable_allerseelen": {
+                    "type": "checkbox",
+                    "label": "All Souls' Day",
+                    "help": "2 November",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 4
+                },
+                "enable_martinstag": {
+                    "type": "checkbox",
+                    "label": "Saint Martin's Day",
+                    "help": "11 November",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 4
+                },
+                "enable_totensonntag": {
+                    "type": "checkbox",
+                    "label": "Sunday of the Dead",
+                    "help": "Sunday in November",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 4
+                }
+            },
             "xs": 12,
             "sm": 12,
             "md": 12,
             "lg": 12,
             "xl": 12
-        },
-        "enable_palmsonntag": {
-            "type": "checkbox",
-            "label": "Palm Sunday",
-            "help": "Sunday in March or April",
-            "xs": 12,
-            "sm": 6,
-            "md": 6,
-            "lg": 4,
-            "xl": 4
-        },
-        "enable_gruendonnerstag": {
-            "type": "checkbox",
-            "label": "Holy Thursday",
-            "help": "Thursday in March or April",
-            "xs": 12,
-            "sm": 6,
-            "md": 6,
-            "lg": 4,
-            "xl": 4
-        },
-        "enable_ostersonntag": {
-            "type": "checkbox",
-            "label": "Easter Sunday",
-            "help": "Sunday in March or April · in Germany only the law of Brandenburg names it as a public holiday",
-            "xs": 12,
-            "sm": 6,
-            "md": 6,
-            "lg": 4,
-            "xl": 4
-        },
-        "enable_pfingstsonntag": {
-            "type": "checkbox",
-            "label": "Whitsunday",
-            "help": "Sunday in May or June · in Germany only the law of Brandenburg names it as a public holiday",
-            "xs": 12,
-            "sm": 6,
-            "md": 6,
-            "lg": 4,
-            "xl": 4
-        },
-        "enable_michaelistag": {
-            "type": "checkbox",
-            "label": "Michaelmas",
-            "help": "29 September",
-            "xs": 12,
-            "sm": 6,
-            "md": 6,
-            "lg": 4,
-            "xl": 4
-        },
-        "enable_erntedankfest": {
-            "type": "checkbox",
-            "label": "Harvest festival",
-            "help": "Sunday at the end of September or the beginning of October",
-            "xs": 12,
-            "sm": 6,
-            "md": 6,
-            "lg": 4,
-            "xl": 4
-        },
-        "enable_allerseelen": {
-            "type": "checkbox",
-            "label": "All Souls' Day",
-            "help": "2 November",
-            "xs": 12,
-            "sm": 6,
-            "md": 6,
-            "lg": 4,
-            "xl": 4
-        },
-        "enable_martinstag": {
-            "type": "checkbox",
-            "label": "Saint Martin's Day",
-            "help": "11 November",
-            "xs": 12,
-            "sm": 6,
-            "md": 6,
-            "lg": 4,
-            "xl": 4
-        },
-        "enable_totensonntag": {
-            "type": "checkbox",
-            "label": "Sunday of the Dead",
-            "help": "Sunday in November",
-            "xs": 12,
-            "sm": 6,
-            "md": 6,
-            "lg": 4,
-            "xl": 4
         },
         "_advent": {
-            "type": "header",
-            "text": "Advent and end of the year (mostly not public holidays)",
-            "size": 4,
+            "type": "panel",
+            "collapsable": true,
+            "label": "Advent and end of the year (mostly not public holidays) – ${[data.enable_advent1, data.enable_advent2, data.enable_nikolaustag, data.enable_advent3, data.enable_advent4, data.enable_heiligabend, data.enable_silvester].filter(Boolean).length} of 7 ticked",
+            "items": {
+                "enable_advent1": {
+                    "type": "checkbox",
+                    "label": "1st Advent",
+                    "help": "Sunday at the end of November or the beginning of December",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 4
+                },
+                "enable_advent2": {
+                    "type": "checkbox",
+                    "label": "2nd Advent",
+                    "help": "Sunday in December",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 4
+                },
+                "enable_nikolaustag": {
+                    "type": "checkbox",
+                    "label": "St Nicholas' Day",
+                    "help": "6 December",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 4
+                },
+                "enable_advent3": {
+                    "type": "checkbox",
+                    "label": "3rd Advent",
+                    "help": "Sunday in December",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 4
+                },
+                "enable_advent4": {
+                    "type": "checkbox",
+                    "label": "4th Advent",
+                    "help": "Sunday in December",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 4
+                },
+                "enable_heiligabend": {
+                    "type": "checkbox",
+                    "label": "Christmas Eve",
+                    "help": "24 December",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 4
+                },
+                "enable_silvester": {
+                    "type": "checkbox",
+                    "label": "New Year's Eve",
+                    "help": "31 December · public holiday only in the canton of Geneva",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 4
+                }
+            },
             "xs": 12,
             "sm": 12,
             "md": 12,
             "lg": 12,
             "xl": 12
-        },
-        "enable_advent1": {
-            "type": "checkbox",
-            "label": "1st Advent",
-            "help": "Sunday at the end of November or the beginning of December",
-            "xs": 12,
-            "sm": 6,
-            "md": 6,
-            "lg": 4,
-            "xl": 4
-        },
-        "enable_advent2": {
-            "type": "checkbox",
-            "label": "2nd Advent",
-            "help": "Sunday in December",
-            "xs": 12,
-            "sm": 6,
-            "md": 6,
-            "lg": 4,
-            "xl": 4
-        },
-        "enable_nikolaustag": {
-            "type": "checkbox",
-            "label": "St Nicholas' Day",
-            "help": "6 December",
-            "xs": 12,
-            "sm": 6,
-            "md": 6,
-            "lg": 4,
-            "xl": 4
-        },
-        "enable_advent3": {
-            "type": "checkbox",
-            "label": "3rd Advent",
-            "help": "Sunday in December",
-            "xs": 12,
-            "sm": 6,
-            "md": 6,
-            "lg": 4,
-            "xl": 4
-        },
-        "enable_advent4": {
-            "type": "checkbox",
-            "label": "4th Advent",
-            "help": "Sunday in December",
-            "xs": 12,
-            "sm": 6,
-            "md": 6,
-            "lg": 4,
-            "xl": 4
-        },
-        "enable_heiligabend": {
-            "type": "checkbox",
-            "label": "Christmas Eve",
-            "help": "24 December",
-            "xs": 12,
-            "sm": 6,
-            "md": 6,
-            "lg": 4,
-            "xl": 4
-        },
-        "enable_silvester": {
-            "type": "checkbox",
-            "label": "New Year's Eve",
-            "help": "31 December · public holiday only in the canton of Geneva",
-            "xs": 12,
-            "sm": 6,
-            "md": 6,
-            "lg": 4,
-            "xl": 4
         },
         "_bridge": {
-            "type": "header",
-            "text": "Bridge days (the Friday after a holiday on Thursday)",
-            "size": 4,
+            "type": "panel",
+            "collapsable": true,
+            "label": "Bridge days (the Friday after a holiday on Thursday) – ${[data.enable_wfbrueckentag, data.enable_chbrueckentag, data.enable_flbrueckentag].filter(Boolean).length} of 3 ticked",
+            "items": {
+                "enable_wfbrueckentag": {
+                    "type": "checkbox",
+                    "label": "Bridge day after Women's Carnival Day",
+                    "help": "Friday in February or March",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 4
+                },
+                "enable_chbrueckentag": {
+                    "type": "checkbox",
+                    "label": "Bridge day after Ascension",
+                    "help": "Friday in May or June",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 4
+                },
+                "enable_flbrueckentag": {
+                    "type": "checkbox",
+                    "label": "Bridge day after Corpus Christi",
+                    "help": "Friday in May or June",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 4
+                }
+            },
             "xs": 12,
             "sm": 12,
             "md": 12,
             "lg": 12,
             "xl": 12
-        },
-        "enable_wfbrueckentag": {
-            "type": "checkbox",
-            "label": "Bridge day after Women's Carnival Day",
-            "help": "Friday in February or March",
-            "xs": 12,
-            "sm": 6,
-            "md": 6,
-            "lg": 4,
-            "xl": 4
-        },
-        "enable_chbrueckentag": {
-            "type": "checkbox",
-            "label": "Bridge day after Ascension",
-            "help": "Friday in May or June",
-            "xs": 12,
-            "sm": 6,
-            "md": 6,
-            "lg": 4,
-            "xl": 4
-        },
-        "enable_flbrueckentag": {
-            "type": "checkbox",
-            "label": "Bridge day after Corpus Christi",
-            "help": "Friday in May or June",
-            "xs": 12,
-            "sm": 6,
-            "md": 6,
-            "lg": 4,
-            "xl": 4
         },
         "_other": {
-            "type": "header",
-            "text": "Other special days (not public holidays)",
-            "size": 4,
+            "type": "panel",
+            "collapsable": true,
+            "label": "Other special days (not public holidays) – ${[data.enable_valentinstag, data.enable_walpurgisnacht, data.enable_tderbefreiung, data.enable_muttertag, data.enable_kindertag, data.enable_siebenschlaefer, data.enable_volkstrauertag].filter(Boolean).length} of 7 ticked",
+            "items": {
+                "enable_valentinstag": {
+                    "type": "checkbox",
+                    "label": "Valentine's Day",
+                    "help": "14 February",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 4
+                },
+                "enable_walpurgisnacht": {
+                    "type": "checkbox",
+                    "label": "Walpurgis Night",
+                    "help": "30 April",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 4
+                },
+                "enable_tderbefreiung": {
+                    "type": "checkbox",
+                    "label": "Liberation Day",
+                    "help": "8 May · memorial day, not a public holiday",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 4
+                },
+                "enable_muttertag": {
+                    "type": "checkbox",
+                    "label": "Mother's Day",
+                    "help": "Second Sunday in May",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 4
+                },
+                "enable_kindertag": {
+                    "type": "checkbox",
+                    "label": "Children's Day",
+                    "help": "1 June",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 4
+                },
+                "enable_siebenschlaefer": {
+                    "type": "checkbox",
+                    "label": "Seven Sleepers' Day",
+                    "help": "27 June",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 4
+                },
+                "enable_volkstrauertag": {
+                    "type": "checkbox",
+                    "label": "National Day of Mourning (Germany)",
+                    "help": "Sunday in November",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 4
+                }
+            },
             "xs": 12,
             "sm": 12,
             "md": 12,
             "lg": 12,
             "xl": 12
-        },
-        "enable_valentinstag": {
-            "type": "checkbox",
-            "label": "Valentine's Day",
-            "help": "14 February",
-            "xs": 12,
-            "sm": 6,
-            "md": 6,
-            "lg": 4,
-            "xl": 4
-        },
-        "enable_walpurgisnacht": {
-            "type": "checkbox",
-            "label": "Walpurgis Night",
-            "help": "30 April",
-            "xs": 12,
-            "sm": 6,
-            "md": 6,
-            "lg": 4,
-            "xl": 4
-        },
-        "enable_tderbefreiung": {
-            "type": "checkbox",
-            "label": "Liberation Day",
-            "help": "8 May · memorial day, not a public holiday",
-            "xs": 12,
-            "sm": 6,
-            "md": 6,
-            "lg": 4,
-            "xl": 4
-        },
-        "enable_muttertag": {
-            "type": "checkbox",
-            "label": "Mother's Day",
-            "help": "Second Sunday in May",
-            "xs": 12,
-            "sm": 6,
-            "md": 6,
-            "lg": 4,
-            "xl": 4
-        },
-        "enable_kindertag": {
-            "type": "checkbox",
-            "label": "Children's Day",
-            "help": "1 June",
-            "xs": 12,
-            "sm": 6,
-            "md": 6,
-            "lg": 4,
-            "xl": 4
-        },
-        "enable_siebenschlaefer": {
-            "type": "checkbox",
-            "label": "Seven Sleepers' Day",
-            "help": "27 June",
-            "xs": 12,
-            "sm": 6,
-            "md": 6,
-            "lg": 4,
-            "xl": 4
-        },
-        "enable_volkstrauertag": {
-            "type": "checkbox",
-            "label": "National Day of Mourning (Germany)",
-            "help": "Sunday in November",
-            "xs": 12,
-            "sm": 6,
-            "md": 6,
-            "lg": 4,
-            "xl": 4
         },
         "_options": {
             "type": "header",

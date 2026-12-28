@@ -18,7 +18,8 @@ nötig.
    wird eine Instanz hinzugefügt, und ihre Einstellungen öffnen sich. Eine Instanz ist
    ein eingerichteter Adapter mit eigenen Einstellungen.
 2. In den Einstellungen alle Tage ankreuzen, die als Feiertag zählen sollen. Bei
-   den anderen Tagen den Haken entfernen.
+   den anderen Tagen den Haken entfernen. Ein Klick auf die Überschrift öffnet eine
+   geschlossene Gruppe. Auch dort sind schon Tage angekreuzt.
 3. Auf **Speichern und schließen** klicken. Der Adapter rechnet sofort und danach
    jede Nacht neu.
 
@@ -32,15 +33,19 @@ Die Ergebnisse stehen im Admin links unter **Objekte**, dort im Ordner
 So öffnen sich die Einstellungen später wieder: im Admin links auf **Instanzen**
 klicken und dann in der Zeile `feiertage.0` auf den Schraubenschlüssel.
 
-Die Tage sind nach Themen sortiert. Unter jedem Tag steht, wann er ist. Bei
-gesetzlichen Feiertagen steht auch dabei, wo sie gelten. „Teilweise“ bedeutet: nicht
-überall, sondern je nach Gemeinde oder Kanton verschieden. Tage ohne Haken werden
-ignoriert.
+Die Tage sind nach Themen in Gruppen sortiert. Die erste Gruppe ist immer offen. Die
+anderen sind anfangs geschlossen. Sie öffnen und schließen sich mit einem Klick auf die
+Überschrift. Dort steht auch, wie viele Tage der Gruppe angekreuzt sind. Diese Tage
+zählen auch, wenn die Gruppe geschlossen ist.
+
+Unter jedem Tag steht, wann er ist. Bei gesetzlichen Feiertagen steht auch dabei, wo
+sie gelten. „Teilweise“ bedeutet: nicht überall, sondern je nach Gemeinde oder Kanton
+verschieden. Tage ohne Haken werden ignoriert.
 
 ### Vorauswahl prüfen
 
-Beim ersten Öffnen sind schon einige Tage angekreuzt. Diese Auswahl passt selten
-genau:
+Beim ersten Öffnen sind schon einige Tage angekreuzt, die meisten davon in den
+geschlossenen Gruppen. Diese Auswahl passt selten genau:
 
 - **Christi Himmelfahrt** und der **1. Weihnachtstag** sind nicht angekreuzt,
   obwohl sie in ganz Deutschland, Österreich und der Schweiz Feiertage sind. In
@@ -55,6 +60,8 @@ genau:
 - **Heilige Drei Könige, Allerheiligen** und **Buß- und Bettag** sind angekreuzt,
   gelten in Deutschland aber nur in manchen Bundesländern. **Mariä Empfängnis** ist
   in Deutschland kein gesetzlicher Feiertag.
+- **Ostersonntag** und **Pfingstsonntag** sind angekreuzt. In Deutschland nennt sie
+  nur das Gesetz in Brandenburg ausdrücklich als Feiertage.
 
 ### Welche Feiertage gelten bei mir?
 
@@ -66,8 +73,10 @@ Dafür gibt es zwei Tabellen:
 #### Deutschland
 
 Überall in Deutschland gelten die neun Tage der ersten Gruppe „Gesetzliche
-Feiertage in ganz Deutschland“. Dazu kommen die Tage aus dieser Tabelle. Wer nur
-gesetzliche Feiertage möchte, entfernt alle anderen Haken.
+Feiertage in ganz Deutschland“. Dazu kommen die Tage aus dieser Tabelle. Sie stehen
+in der zweiten Gruppe, nur Ostersonntag und Pfingstsonntag stehen in der Gruppe
+„Kirchliche Tage“. Wer nur gesetzliche Feiertage möchte, entfernt alle anderen Haken,
+auch in den geschlossenen Gruppen.
 
 | Bundesland                  | Zusätzlich ankreuzen                             | Nur in Teilen des Landes                       |
 |-----------------------------|--------------------------------------------------|------------------------------------------------|
@@ -94,8 +103,8 @@ nennt sie nur das Gesetz in Brandenburg ausdrücklich als Feiertage.
 #### Österreich, Schweiz, Italien und Südtirol
 
 Diese Tabelle enthält alle gesetzlichen Feiertage, die sich ankreuzen lassen. In den
-Einstellungen stehen sie in den ersten drei Gruppen, nur Silvester steht weiter
-unten. Ein leeres Feld bedeutet: dort kein gesetzlicher Feiertag.
+Einstellungen stehen sie in den ersten drei Gruppen, nur Silvester steht in der Gruppe
+„Advent und Jahresende“. Ein leeres Feld bedeutet: dort kein gesetzlicher Feiertag.
 
 | Tag                             | Datum                       | Österreich | Schweiz         | Italien      |
 |---------------------------------|-----------------------------|------------|-----------------|--------------|
@@ -121,8 +130,9 @@ unten. Ein leeres Feld bedeutet: dort kein gesetzlicher Feiertag.
 Ostersonntag und Pfingstsonntag fallen immer auf einen Sonntag und stehen deshalb
 nicht in der Tabelle.
 
-Wer nur gesetzliche Feiertage möchte, entfernt alle anderen Haken. Diese Tage sind
-anfangs angekreuzt, obwohl sie dort nicht gelten:
+Wer nur gesetzliche Feiertage möchte, entfernt alle anderen Haken, auch in den
+geschlossenen Gruppen. Diese Tage sind anfangs angekreuzt, obwohl sie dort nicht
+gelten:
 
 - **Tag der Deutschen Einheit** und **Buß- und Bettag** in allen drei Ländern
 - **Karfreitag** in Österreich und Italien

@@ -149,6 +149,8 @@ interface PageItem {
     text?: string;
     help?: string;
     href?: string;
+    collapsable?: boolean;
+    items?: Record<string, PageItem>;
 }
 
 function readJson(file: string): any {
@@ -362,9 +364,15 @@ describe('feiertage', () => {
     });
 
     describe('settings page', () => {
-        const items: Record<string, PageItem> = readJson('admin/jsonConfig.json').items;
+        const page: Record<string, PageItem> = readJson('admin/jsonConfig.json').items;
+        // the checkboxes of a group that can be closed are inside of its panel
+        const entries = Object.entries(page).flatMap(([id, item]) => [
+            [id, item] as const,
+            ...Object.entries(item.items ?? {}),
+        ]);
+        const items = Object.fromEntries(entries);
         const native: Record<string, boolean> = readJson('io-package.json').native;
-        const holidayIds = Object.keys(items).filter(id => id.startsWith('enable_'));
+        const holidayIds = entries.map(([id]) => id).filter(id => id.startsWith('enable_'));
         const languages = ['en', 'de', 'ru', 'pt', 'nl', 'fr', 'it', 'es', 'pl', 'uk', 'zh-cn'];
 
         /**
@@ -405,6 +413,21 @@ describe('feiertage', () => {
             }
         });
 
+        it('counts the ticked days of each closed group in its heading', () => {
+            const groups = Object.values(page).filter(item => item.items);
+            // admin shows the heading of a panel only if it can be closed
+            assert.ok(groups.length > 0 && groups.every(group => group.collapsable));
+            for (const lang of languages) {
+                const texts: Record<string, string> = readJson(`admin/i18n/${lang}.json`);
+                for (const { label, items } of groups) {
+                    const ids = Object.keys(items!);
+                    const count = `\${[${ids.map(id => `data.${id}`).join(', ')}].filter(Boolean).length}`;
+                    const [, end] = texts[label!].split(count);
+                    assert.equal(end?.match(/\d+/)?.[0], String(ids.length), `${lang}: ${texts[label!]}`);
+                }
+            }
+        });
+
         it('links to a heading of the German and of the English guide', () => {
             const links = [...items._guide.href!.matchAll(/'([^'#]+)#([^']+)'/g)];
             assert.deepEqual(
@@ -427,8 +450,8 @@ describe('feiertage', () => {
 
         it('shows the days of each group in calendar order', async () => {
             let lastDay = 0;
-            for (const [id, { type }] of Object.entries(items)) {
-                if (type === 'header') {
+            for (const [id, { type }] of entries) {
+                if (type === 'header' || type === 'panel') {
                     lastDay = 0;
                 }
                 if (holidayIds.includes(id)) {

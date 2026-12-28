@@ -17,7 +17,8 @@ calculated on your own computer. No account and no online service is needed.
    instance and opens its settings. An instance is an adapter that has been set up,
    with its own settings.
 2. In the settings, tick all days that should count as holidays. Remove the tick
-   from the other days.
+   from the other days. Click on the heading of a closed group to open it. Some days
+   are already ticked there, too.
 3. Click **Save and close**. The adapter calculates the days at once and then again
    every night.
 
@@ -31,14 +32,19 @@ folder `feiertage` and there in the folder `0`.
 To open the settings again later, click **Instances** on the left side of the admin
 and then the wrench in the row `feiertage.0`.
 
-The days are sorted by topic. Below every day you can see when it is. Public holidays
-also show where they are valid. "Partly" means: not everywhere, it depends on the
-municipality or canton. Days without a tick are ignored.
+The days are sorted into groups by topic. The first group is always open. The others are
+closed at first. Click on the heading of a group to open or close it. The heading also
+shows how many days of the group are ticked. These days also count when the group is
+closed.
+
+Below every day you can see when it is. Public holidays also show where they are
+valid. "Partly" means: not everywhere, it depends on the municipality or canton. Days
+without a tick are ignored.
 
 ### Check the preselection
 
-Some days are already ticked when the settings are opened for the first time. This
-selection rarely fits exactly:
+Some days are already ticked when the settings are opened for the first time, most of
+them in the closed groups. This selection rarely fits exactly:
 
 - **Ascension of Christ** and **Christmas Day** are not ticked, although they are
   holidays in all of Germany, Austria and Switzerland. Of these two, only Christmas
@@ -54,6 +60,8 @@ selection rarely fits exactly:
 - **Epiphany, All Saints' Day** and **Day of Repentance and Prayer** are ticked, but
   in Germany they are only valid in some states. **Feast of the Immaculate
   Conception** is not a public holiday in Germany.
+- **Easter Sunday** and **Whitsunday** are ticked. In Germany only the law of
+  Brandenburg names them as public holidays.
 
 ### Which holidays apply where I live?
 
@@ -65,8 +73,9 @@ There are two tables:
 #### Germany
 
 The nine days of the first group "Public holidays in all of Germany" are valid
-everywhere in Germany. The days in this table are added. For public holidays only,
-remove all other ticks.
+everywhere in Germany. The days in this table are added. They are in the
+second group, only Easter Sunday and Whitsunday are in the group "Church days". For
+public holidays only, remove all other ticks, also in the closed groups.
 
 | State                              | Tick additionally                                   | Only in parts of the state                         |
 |------------------------------------|-----------------------------------------------------|----------------------------------------------------|
@@ -93,8 +102,8 @@ Brandenburg names them as public holidays.
 #### Austria, Switzerland, Italy and South Tyrol
 
 This table contains all public holidays that can be ticked. In the settings they are
-in the first three groups, only New Year's Eve is further down. An empty field means:
-not a public holiday there.
+in the first three groups, only New Year's Eve is in the group "Advent and end of the
+year". An empty field means: not a public holiday there.
 
 | Day                                | Date                     | Austria | Switzerland           | Italy            |
 |------------------------------------|--------------------------|---------|-----------------------|------------------|
@@ -120,8 +129,8 @@ not a public holiday there.
 Easter Sunday and Whitsunday are always on a Sunday and are therefore not in the
 table.
 
-For public holidays only, remove all other ticks. These days are ticked at first,
-although they are not valid there:
+For public holidays only, remove all other ticks, also in the closed groups. These days
+are ticked at first, although they are not valid there:
 
 - **Day of German Unity** and **Day of Repentance and Prayer** in all three countries
 - **Good Friday** in Austria and Italy
