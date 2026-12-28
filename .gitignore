@@ -7,3 +7,6 @@ tmp
 
 #ignore .commitinfo created by ioBroker release script
 .commitinfo
+
+# adapter code, built from src with "npm run build" (io-package.json: common.nogit)
+build/

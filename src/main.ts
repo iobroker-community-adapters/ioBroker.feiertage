@@ -1,39 +1,36 @@
-'use strict';
-
-const utils = require('@iobroker/adapter-core');
-const holidays = require('./admin/holidays').holidays; // Get common adapter utils
-const adapterName = require('./package.json').name.split('.').pop();
+import * as utils from '@iobroker/adapter-core';
+import { holidays, type TextLanguage } from './lib/holidays';
 
 const ONE_DAY_MS = 24 * 60 * 60 * 1000;
 
 class Feiertage extends utils.Adapter {
-    constructor(options) {
+    private lang: ioBroker.Languages = 'de';
+    private today = new Date();
+
+    public constructor(options: Partial<utils.AdapterOptions> = {}) {
         super({
             ...options,
-            name: adapterName,
+            name: 'feiertage',
             useFormatDate: true,
         });
-
-        this.lang = 'de';
-        this.today = new Date();
 
         this.on('ready', this.onReady.bind(this));
         this.on('unload', this.onUnload.bind(this));
     }
 
-    async onReady() {
+    private async onReady(): Promise<void> {
         const data = await this.getForeignObjectAsync('system.config');
-        if (data && data.common) {
+        if (data?.common) {
             this.lang = data.common.language;
             this.log.debug(`Using language "${this.lang}" from system config`);
         }
 
         await this.checkHolidays();
-        this.stop();
+        await this.stop?.();
     }
 
-    // check the holidays
-    async checkHolidays() {
+    /** Write all states. Returns false if no holiday is enabled. */
+    public async checkHolidays(): Promise<boolean> {
         // One reference date for the whole run, so all states fit together even if the run crosses midnight
         this.today = new Date();
 
@@ -71,11 +68,11 @@ class Feiertage extends utils.Adapter {
     /**
      * Write the states of one day
      *
-     * @param {string} idDe - German channel
-     * @param {string} idEn - English channel
-     * @param {number} days - days from today
+     * @param idDe - German channel
+     * @param idEn - English channel
+     * @param days - days from today
      */
-    async writeDay(idDe, idEn, days) {
+    private async writeDay(idDe: string, idEn: string, days: number): Promise<void> {
         const name = this.getHolidayInDays(days);
         await this.setState(`${idDe}.Name`, this.getHolidayInDays(days, 'de'), true);
         await this.setState(`${idDe}.boolean`, !!name, true);
@@ -83,8 +80,8 @@ class Feiertage extends utils.Adapter {
         await this.setState(`${idEn}.boolean`, !!name, true);
     }
 
-    // Without any selected holiday the values of the last run must not stay
-    async clearStates() {
+    /** Without any selected holiday the values of the last run must not stay */
+    private async clearStates(): Promise<void> {
         for (const id of ['heute', 'morgen', 'uebermorgen']) {
             await this.setState(`${id}.Name`, '', true);
             await this.setState(`${id}.boolean`, false, true);
@@ -103,19 +100,19 @@ class Feiertage extends utils.Adapter {
     /**
      * Calendar date a number of days from today (noon, so a clock change cannot move the date)
      *
-     * @param {number} days - days from today
+     * @param days - days from today
      */
-    getDateInDays(days) {
+    private getDateInDays(days: number): Date {
         return new Date(this.today.getFullYear(), this.today.getMonth(), this.today.getDate() + days, 12);
     }
 
     /**
      * Name of the holiday a number of days from today, always calculated with the year of that date
      *
-     * @param {number} days - days from today
-     * @param {string} [lang] - language, default is the system language
+     * @param days - days from today
+     * @param lang - language, default is the system language
      */
-    getHolidayInDays(days, lang) {
+    private getHolidayInDays(days: number, lang: ioBroker.Languages = this.lang): string {
         const date = this.getDateInDays(days);
         const year = date.getFullYear();
         const day = this.getDayOfYear(year, date.getMonth(), date.getDate());
@@ -125,34 +122,36 @@ class Feiertage extends utils.Adapter {
     /**
      * Day of the year (1 = 1st of January), independent of time zone and clock change
      *
-     * @param {number} year - full year
-     * @param {number} month - month, 0 = January
-     * @param {number} day - day of the month
+     * @param year - full year
+     * @param month - month, 0 = January
+     * @param day - day of the month
      */
-    getDayOfYear(year, month, day) {
+    private getDayOfYear(year: number, month: number, day: number): number {
         return (Date.UTC(year, month, day) - Date.UTC(year, 0, 1)) / ONE_DAY_MS + 1;
     }
 
     /**
      * Name of a holiday with its comment. Texts exist in English, German and Russian only.
      *
-     * @param {string} h - key of the holiday
-     * @param {string} lang - language
+     * @param h - key of the holiday
+     * @param lang - language
      */
-    getName(h, lang) {
-        const name = holidays[h][lang];
-        const comment = holidays[h][`comment_${name ? lang : 'en'}`];
-        return (name || holidays[h].en) + (comment ? ` ${comment}` : '');
+    private getName(h: string, lang: ioBroker.Languages): string {
+        const holiday = holidays[h];
+        const textLang: TextLanguage = (lang === 'de' || lang === 'ru') && holiday[lang] ? lang : 'en';
+        const comment = holiday[`comment_${textLang}`];
+        return holiday[textLang] + (comment ? ` ${comment}` : '');
     }
 
-    readSettings() {
+    /** Take over the selection from the settings. Returns false if no holiday is enabled. */
+    private readSettings(): boolean {
         let isOneEnabled = false;
 
         for (const h in holidays) {
-            holidays[h].enabled =
-                this.config[`enable_${h}`] !== undefined
-                    ? this.config[`enable_${h}`] === true || this.config[`enable_${h}`] === 'true'
-                    : holidays[h].enabled;
+            const value = this.config[`enable_${h}`];
+            if (value !== undefined) {
+                holidays[h].enabled = value === true || value === 'true';
+            }
 
             if (holidays[h].enabled) {
                 isOneEnabled = true;
@@ -162,14 +161,30 @@ class Feiertage extends utils.Adapter {
         return isOneEnabled;
     }
 
-    // Get the name of holiday for the day of the year
-    getHoliday(day, isLeap, easter, advent4, year, _lang) {
+    /**
+     * Name of the first enabled holiday on a day of the year, empty if there is none
+     *
+     * @param day - day of the year
+     * @param isLeap - 1 in a leap year, otherwise 0
+     * @param easter - Easter Sunday as day of the year
+     * @param advent4 - 4th Sunday in Advent as day of the year
+     * @param year - full year
+     * @param lang - language of the name
+     */
+    private getHoliday(
+        day: number,
+        isLeap: number,
+        easter: number,
+        advent4: number,
+        year: number,
+        lang: ioBroker.Languages,
+    ): string {
         for (const h in holidays) {
             const { enabled, offset, easterOffset, advent4Offset, april30Offset, michaelisOffset } = holidays[h];
             if (!enabled) {
                 continue;
             }
-            let match;
+            let match: number | undefined;
             if (offset !== undefined) {
                 match = 1 + offset + (offset >= 59 ? isLeap : 0);
             } else if (easterOffset !== undefined) {
@@ -182,18 +197,18 @@ class Feiertage extends utils.Adapter {
                 match = this.getDayOfYear(year, 8, 29) - new Date(year, 8, 29).getDay() + michaelisOffset;
             }
             if (match === day) {
-                return this.getName(h, _lang || this.lang);
+                return this.getName(h, lang);
             }
         }
 
         return '';
     }
 
-    getIsLeap(year) {
+    private getIsLeap(year: number): number {
         return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0 ? 1 : 0;
     }
 
-    getEastern(year) {
+    private getEastern(year: number): number {
         // The modified Gauss-Formula to calculate catholic eastern, valid till 2048
         const A = 120 + ((19 * (year % 19) + 24) % 30);
         const B = (A + Math.floor((5 * year) / 4)) % 7;
@@ -201,12 +216,12 @@ class Feiertage extends utils.Adapter {
         return A - B - 33 + this.getIsLeap(year);
     }
 
-    getAdvent4(year) {
+    private getAdvent4(year: number): number {
         // 4th advent (sunday before first christmas day)
         return this.getDayOfYear(year, 11, 25) - (new Date(year, 11, 25).getDay() || 7);
     }
 
-    onUnload(callback) {
+    private onUnload(callback: () => void): void {
         try {
             this.log.debug('cleaned everything up...');
             callback();
@@ -216,14 +231,10 @@ class Feiertage extends utils.Adapter {
     }
 }
 
-// @ts-expect-error parent is a valid property on module
-if (module.parent) {
+if (require.main !== module) {
     // Export the constructor in compact mode
-    /**
-     * @param {Partial<utils.AdapterOptions>} [options] - The adapter options
-     */
-    module.exports = options => new Feiertage(options);
+    module.exports = (options: Partial<utils.AdapterOptions> | undefined) => new Feiertage(options);
 } else {
     // otherwise start the instance directly
-    new Feiertage();
+    (() => new Feiertage())();
 }

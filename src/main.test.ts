@@ -1,51 +1,66 @@
-'use strict';
+import assert from 'node:assert/strict';
+import Module from 'node:module';
+import { mock } from 'node:test';
+import { holidays } from './lib/holidays';
 
-const assert = require('node:assert/strict');
-const Module = /** @type {any} */ (require('node:module'));
-const { mock } = require('node:test');
-const { afterEach, describe, it } = require('mocha');
-const { holidays } = require('./admin/holidays');
+type States = Record<string, ioBroker.StateValue>;
+
+/** What the tests use of the adapter */
+interface TestAdapter {
+    config: Record<string, boolean>;
+    states: States;
+    msPerState: number;
+    lang: string;
+    checkHolidays(): Promise<boolean>;
+}
 
 // Minimal adapter that only keeps the written states, so no js-controller is needed
 class AdapterMock {
-    constructor() {
-        this.config = {};
-        this.states = {};
-        this.msPerState = 0;
-        this.log = { debug() {}, info() {}, warn() {}, error() {} };
-    }
-    on() {}
-    async setState(id, state, ack) {
-        const { val, ack: isAck } = state && typeof state === 'object' ? state : { val: state, ack };
-        assert.equal(isAck, true, `${id} must be written with ack`);
+    config = {};
+    states: States = {};
+    msPerState = 0;
+    log = { debug() {}, info() {}, warn() {}, error() {} };
+    on(): void {}
+    setState(id: string, val: ioBroker.StateValue, ack: boolean): Promise<void> {
+        assert.equal(ack, true, `${id} must be written with ack`);
         this.states[id] = val;
         mock.timers.tick(this.msPerState);
+        return Promise.resolve();
     }
-    formatDate(date) {
-        const pad = n => String(n).padStart(2, '0');
+    formatDate(date: Date): string {
+        const pad = (n: number): string => String(n).padStart(2, '0');
         return `${pad(date.getDate())}.${pad(date.getMonth() + 1)}.${date.getFullYear()}`;
     }
 }
 
-function loadAdapter() {
-    const load = Module._load;
-    Module._load = function (request, ...args) {
+function loadAdapter(): () => TestAdapter {
+    const loader = Module as unknown as { _load(request: string, ...args: unknown[]): unknown };
+    const load = loader._load;
+    loader._load = function (request, ...args) {
         return request === '@iobroker/adapter-core' ? { Adapter: AdapterMock } : load.call(this, request, ...args);
     };
     try {
+        // An import would load the adapter before the mock is in place
+        // eslint-disable-next-line @typescript-eslint/no-require-imports
         return require('./main');
     } finally {
-        Module._load = load;
+        loader._load = load;
     }
 }
 
-const createAdapter = /** @type {any} */ (loadAdapter());
+const createAdapter = loadAdapter();
 const defaults = Object.keys(holidays).filter(key => holidays[key].enabled);
 
 /**
  * Run the adapter on a date (local time) with only the given holidays enabled and return the states
+ *
+ * @param date - YYYY-MM-DD
+ * @param enabled - keys of the enabled holidays
+ * @param lang - system language
+ * @param time - time of the start
+ * @param msPerState - time that passes with each written state
  */
-async function runOn(date, enabled, lang = 'de', time = '00:00:05', msPerState = 0) {
+async function runOn(date: string, enabled: string[], lang = 'de', time = '00:00:05', msPerState = 0): Promise<States> {
     mock.timers.reset();
     mock.timers.enable({ apis: ['Date'], now: new Date(`${date}T${time}`) });
     const adapter = createAdapter();
@@ -195,7 +210,8 @@ describe('feiertage', () => {
             for (const lang of ['de', 'en', 'ru', 'fr']) {
                 for (const key of Object.keys(holidays)) {
                     const states = await runOn('2026-06-15', [key], lang);
-                    assert.ok(states['next.name'] && !states['next.name'].includes('undefined'), `${key} in ${lang}`);
+                    const name = String(states['next.name']);
+                    assert.ok(name && !name.includes('undefined'), `${key} in ${lang}`);
                 }
             }
         });
