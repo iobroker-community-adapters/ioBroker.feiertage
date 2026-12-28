@@ -78,6 +78,7 @@
         "it": "formattazione\ncorretto errore con gli eventi del prossimo anno",
         "es": "Formateo\nSe corrigió el error con los eventos del próximo año.",
         "pl": "Formatowanie\nnaprawiony błąd ze zdarzeniami w przyszłym roku",
+        "uk": "Форматування\nвиправлено помилку з подіями наступного року",
         "zh-cn": "格式化\n修复了明年事件的错误"
       },
       "1.0.23": {
@@ -90,6 +91,7 @@
         "it": "Codice migliorato (timer)",
         "es": "Código mejorado (temporizador)",
         "pl": "Kod poprawiony (timer)",
+        "uk": "Код покращено (таймер)",
         "zh-cn": "代码改进（计时器）"
       }
     },
@@ -198,6 +200,7 @@
         "name": "Feiertag heute - Name",
         "desc": "Welcher Feiertag ist heute?",
         "type": "string",
+        "role": "text",
         "read": true,
         "write": false
       },
@@ -210,6 +213,7 @@
         "name": "Feiertag heute?",
         "desc": "Ist heute ein Feiertag?",
         "type": "boolean",
+        "role": "sensor",
         "read": true,
         "write": false
       },
@@ -231,6 +235,7 @@
         "name": "Feiertag morgen - Name",
         "desc": "Welcher Feiertag ist morgen?",
         "type": "string",
+        "role": "text",
         "read": true,
         "write": false
       },
@@ -243,6 +248,7 @@
         "name": "Feiertag morgen?",
         "desc": "Ist morgen ein Feiertag?",
         "type": "boolean",
+        "role": "sensor",
         "read": true,
         "write": false
       },
@@ -264,6 +270,7 @@
         "name": "Feiertag übermorgen - Name",
         "desc": "Welcher Feiertag ist übermorgen?",
         "type": "string",
+        "role": "text",
         "read": true,
         "write": false
       },
@@ -276,6 +283,7 @@
         "name": "Feiertag übermorgen?",
         "desc": "Ist übermorgen ein Feiertag?",
         "type": "boolean",
+        "role": "sensor",
         "read": true,
         "write": false
       },
@@ -297,6 +305,7 @@
         "name": "naechster Feiertag - Name",
         "desc": "Welcher ist der naechste Feiertag?",
         "type": "string",
+        "role": "text",
         "read": true,
         "write": false
       },
@@ -309,7 +318,7 @@
         "name": "Naechster Feiertag - Datum?",
         "desc": "Wann ist der naechste Feiertag?",
         "type": "string",
-        "role": "value.date",
+        "role": "text",
         "read": true,
         "write": false
       },
@@ -322,8 +331,8 @@
         "name": "Naechster Feiertag - Dauer bis dahin",
         "desc": "Zahl der Tage bis zum nächsten Feiertag",
         "type": "number",
-        "unit": "Tage",
-        "role": "value.interval.days",
+        "unit": "d",
+        "role": "value.interval",
         "read": true,
         "write": false
       },
@@ -345,7 +354,7 @@
         "name": "Holiday today - Name",
         "desc": "What the holiday is today?",
         "type": "string",
-        "role": "state",
+        "role": "text",
         "read": true,
         "write": false
       },
@@ -358,7 +367,7 @@
         "name": "Holiday today?",
         "desc": "Is the holiday today?",
         "type": "boolean",
-        "role": "state",
+        "role": "sensor",
         "read": true,
         "write": false
       },
@@ -380,7 +389,7 @@
         "name": "Holiday tomorrow - Name",
         "desc": "What the holiday is tomorrow?",
         "type": "string",
-        "role": "state",
+        "role": "text",
         "read": true,
         "write": false
       },
@@ -393,7 +402,7 @@
         "name": "Holiday tomorrow?",
         "desc": "Is the holiday tomorrow?",
         "type": "boolean",
-        "role": "state",
+        "role": "sensor",
         "read": true,
         "write": false
       },
@@ -415,7 +424,7 @@
         "name": "Holiday after tomorrow - Name",
         "desc": "What the holiday is in the day after tomorrow?",
         "type": "string",
-        "role": "state",
+        "role": "text",
         "read": true,
         "write": false
       },
@@ -428,7 +437,7 @@
         "name": "Holiday in the day after tomorrow?",
         "desc": "Is the holiday in the day after tomorrow?",
         "type": "boolean",
-        "role": "state",
+        "role": "sensor",
         "read": true,
         "write": false
       },
@@ -450,7 +459,7 @@
         "name": "Next holiday - Name",
         "desc": "What the holiday is next?",
         "type": "string",
-        "role": "state",
+        "role": "text",
         "read": true,
         "write": false
       },
@@ -463,7 +472,7 @@
         "name": "Next holiday - date?",
         "desc": "When is the next holiday?",
         "type": "string",
-        "role": "value.date",
+        "role": "text",
         "read": true,
         "write": false
       },
@@ -476,8 +485,8 @@
         "name": "Duration till next holiday",
         "desc": "Number of days till next holiday",
         "type": "number",
-        "role": "value.interval.days",
-        "unit": "days",
+        "role": "value.interval",
+        "unit": "d",
         "read": true,
         "write": false
       },
