@@ -68,7 +68,7 @@ This adapter shows whether today, tomorrow or the day after tomorrow is a holida
 
 ## License
 
-Copyright (c) 2016-2026 iobroker-community-adapters <iobroker-community-adapters@gmx.de>
+Copyright (c) 2016-2027 iobroker-community-adapters <iobroker-community-adapters@gmx.de>
 
 The MIT License (MIT)
 
