@@ -30,14 +30,12 @@ This adapter shows whether today, tomorrow or the day after tomorrow is a holida
 
 ## Changelog
 
-### **WORK IN PROGRESS**
-- (copilot) Adapter requires node.js >= 22.22.2 now
-
 <!--
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 1.6.0 (2027-01-01)
+- (copilot) Adapter requires node.js >= 22.22.2 now
 - (Schimi1983) The adapter is written in TypeScript now. It can only be installed from npm, no longer directly from GitHub
 
 ### 1.5.0 (2026-12-28)
@@ -61,10 +59,6 @@ This adapter shows whether today, tomorrow or the day after tomorrow is a holida
 
 ### 1.2.1 (2025-01-04)
 * (Diginix) 2.1. has been incorrectly considered to be an holiday. This has been fixed. [#289, #132]
-* (mcm1957) Dependencies have been updated
-
-### 1.2.0 (2024-04-05)
-* (mcm1957) Adapter requires node.js 18 and js-controller >= 5 now
 * (mcm1957) Dependencies have been updated
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)

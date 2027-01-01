@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "feiertage",
-    "version": "1.5.0",
+    "version": "1.6.0",
     "news": {
+      "1.6.0": {
+        "en": "Adapter requires node.js >= 22.22.2 now\nThe adapter is written in TypeScript now. It can only be installed from npm, no longer directly from GitHub",
+        "de": "Der Adapter benötigt jetzt node.js >= 22.22.2\nDer Adapter ist jetzt in TypeScript geschrieben. Er kann nur noch über npm installiert werden, nicht mehr direkt von GitHub",
+        "ru": "Теперь адаптеру требуется node.js >= 22.22.2\nАдаптер теперь написан на TypeScript. Его можно установить только из npm, но не напрямую с GitHub",
+        "pt": "O adaptador requer agora node.js >= 22.22.2\nO adaptador está agora escrito em TypeScript. Só pode ser instalado a partir do npm e já não diretamente do GitHub",
+        "nl": "De adapter vereist nu node.js >= 22.22.2\nDe adapter is nu in TypeScript geschreven. Hij kan alleen nog via npm worden geïnstalleerd, niet meer rechtstreeks vanaf GitHub",
+        "fr": "L'adaptateur nécessite désormais node.js >= 22.22.2\nL'adaptateur est désormais écrit en TypeScript. Il ne peut plus être installé que depuis npm, et non plus directement depuis GitHub",
+        "it": "L'adattatore richiede ora node.js >= 22.22.2\nL'adattatore è ora scritto in TypeScript. Può essere installato solo da npm e non più direttamente da GitHub",
+        "es": "El adaptador requiere ahora node.js >= 22.22.2\nEl adaptador está escrito ahora en TypeScript. Solo se puede instalar desde npm, ya no directamente desde GitHub",
+        "pl": "Adapter wymaga teraz node.js >= 22.22.2\nAdapter jest teraz napisany w TypeScript. Można go zainstalować tylko z npm, a nie bezpośrednio z GitHuba",
+        "uk": "Тепер адаптеру потрібен node.js >= 22.22.2\nАдаптер тепер написаний на TypeScript. Його можна встановити лише з npm, але не безпосередньо з GitHub",
+        "zh-cn": "适配器现在需要 node.js >= 22.22.2\n适配器现已使用 TypeScript 编写。只能通过 npm 安装，不能再直接从 GitHub 安装"
+      },
       "1.5.0": {
         "en": "Adapter requires node.js >= 22.19.0 now\nOn the 30th of December the 1st of January is reported as the day after tomorrow again\nThe next holiday is calculated correctly if it is in the following year\nHoliday names are shown in English if there is no text for the system language\nStates are cleared if no holiday is enabled\nAll states have a valid role now, the unit of the days until the next holiday is \"d\"",
         "de": "Der Adapter benötigt jetzt node.js >= 22.19.0\nAm 30. Dezember wird der 1. Januar wieder als übermorgen gemeldet\nDer nächste Feiertag wird richtig berechnet, wenn er im folgenden Jahr liegt\nFeiertage werden auf Englisch angezeigt, wenn es für die Systemsprache keinen Text gibt\nDie Datenpunkte werden geleert, wenn kein Feiertag aktiviert ist\nAlle Datenpunkte haben jetzt eine gültige Rolle, die Einheit der Tage bis zum nächsten Feiertag ist \"d\"",
@@ -80,19 +93,6 @@
         "pl": "Opis Saksonii z SA do SN",
         "uk": "Фіксований опис для Саксонії від SA до SN",
         "zh-cn": "SA至SNaxony的固定说明"
-      },
-      "1.1.0": {
-        "en": "Formatting\nfixed error with the events in the next year",
-        "de": "Formatierung\nFehler bei den Ereignissen im nächsten Jahr behoben",
-        "ru": "Форматирование\nисправлена ошибка с событиями в следующем году",
-        "pt": "Formatação\ncorrigiu o erro com os eventos no próximo ano",
-        "nl": "opmaak\nfout opgelost met de gebeurtenissen in het volgende jaar",
-        "fr": "Mise en page\nerreur corrigée avec les événements de l'année suivante",
-        "it": "formattazione\ncorretto errore con gli eventi del prossimo anno",
-        "es": "Formateo\nSe corrigió el error con los eventos del próximo año.",
-        "pl": "Formatowanie\nnaprawiony błąd ze zdarzeniami w przyszłym roku",
-        "uk": "Форматування\nвиправлено помилку з подіями наступного року",
-        "zh-cn": "格式化\n修复了明年事件的错误"
       }
     },
     "titleLang": {
