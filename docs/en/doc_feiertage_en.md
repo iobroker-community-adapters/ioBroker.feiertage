@@ -148,6 +148,7 @@ Switzerland, Christmas Day and 2nd Christmas Day.
 
 Some holidays are not available in the adapter, for example:
 
+- Berlin: 17 June 2028, a holiday in this year only
 - Italy: 4 October, a holiday again from 2026
 - several cantons: Berchtold's Day (2 January) and Saint Joseph's Day (19 March)
 - single cantons: 1 March (Neuchâtel), Fahrtsfest (Glarus), Jeûne genevois (Geneva)

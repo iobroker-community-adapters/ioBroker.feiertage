@@ -40,13 +40,13 @@
     "@iobroker/adapter-dev": "^2.0.0",
     "@iobroker/eslint-config": "^2.3.4",
     "@iobroker/testing": "^6.3.6",
+    "@iobroker/types": "^8.0.5",
     "@tsconfig/node22": "^22.0.8",
     "@types/node": "^22.20.8",
-    "rimraf": "^6.1.5",
+    "rimraf": "^6.1.7",
     "source-map-support": "^0.5.21",
     "ts-node": "^10.9.2",
-    "typescript": "~5.9.3",
-    "@iobroker/types": "^8.0.5"
+    "typescript": "~6.0.3"
   },
   "main": "build/main.js",
   "files": [
@@ -71,7 +71,7 @@
     "release-patch": "release-script patch --yes --no-update-lockfile",
     "release-minor": "release-script minor --yes --no-update-lockfile",
     "release-major": "release-script major --yes --no-update-lockfile",
-    "update-packages": "ncu --upgrade && cd src && ncu --upgrade && cd .."
+    "update-packages": "npx -y npm-check-updates --enginesNode --reject typescript,@types/node -u && npx -y npm-check-updates --filter typescript,@types/node --target minor -u"
   },
   "bugs": {
     "url": "https://github.com/iobroker-community-adapters/ioBroker.feiertage/issues"

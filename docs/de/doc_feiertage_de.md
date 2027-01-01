@@ -151,6 +151,7 @@ der Schweiz, 1. Weihnachtstag und 2. Weihnachtstag.
 
 Einige Feiertage gibt es im Adapter nicht, zum Beispiel:
 
+- Berlin: 17. Juni 2028, nur in diesem Jahr Feiertag
 - Italien: 4. Oktober, ab 2026 wieder Feiertag
 - mehrere Kantone: Berchtoldstag (2. Januar) und Josefstag (19. März)
 - einzelne Kantone: 1. März (Neuenburg), Fahrtsfest (Glarus), Genfer Bettag (Genf)
