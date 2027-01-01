@@ -37,6 +37,9 @@ This adapter shows whether today, tomorrow or the day after tomorrow is a holida
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+- (Schimi1983) The adapter is written in TypeScript now. It can only be installed from npm, no longer directly from GitHub
+
 ### 1.5.0 (2026-12-28)
 - (copilot) Adapter requires node.js >= 22.19.0 now
 - (Schimi1983) On the 30th of December the 1st of January is reported as the day after tomorrow again [#505]

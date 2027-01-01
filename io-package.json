@@ -149,6 +149,7 @@
     "readme": "https://github.com/iobroker-community-adapters/ioBroker.feiertage/blob/master/README.md",
     "loglevel": "info",
     "tier": 2,
+    "nogit": true,
     "mode": "schedule",
     "allowInit": true,
     "schedule": "0 0 * * *",
