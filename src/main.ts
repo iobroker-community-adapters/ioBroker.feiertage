@@ -131,7 +131,8 @@ class Feiertage extends utils.Adapter {
     }
 
     /**
-     * Name of a holiday with its comment. Texts exist in English, German and Russian only.
+     * Name of a holiday with its comment, with "hideComments" without any text in brackets.
+     * Texts exist in English, German and Russian only.
      *
      * @param h - key of the holiday
      * @param lang - language
@@ -140,7 +141,8 @@ class Feiertage extends utils.Adapter {
         const holiday = holidays[h];
         const textLang: TextLanguage = (lang === 'de' || lang === 'ru') && holiday[lang] ? lang : 'en';
         const comment = holiday[`comment_${textLang}`];
-        return holiday[textLang] + (comment ? ` ${comment}` : '');
+        const name = holiday[textLang] + (comment ? ` ${comment}` : '');
+        return this.config.hideComments ? name.replace(/ \(.*\)$/, '') : name;
     }
 
     /** Take over the selection from the settings. Returns false if no holiday is enabled. */

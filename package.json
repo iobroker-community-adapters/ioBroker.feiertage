@@ -2,13 +2,13 @@
   "name": "iobroker.feiertage",
   "version": "1.6.0",
   "description": "Deutsche Feiertage",
-  "author": "pix",
+  "author": "iobroker-community-adapters <iobroker-community-adapters@gmx.de>",
   "contributors": [
-    "Bluefox",
+    "Pix",
+    "Bluefox <dogafox@gmail.com>",
     "jens-maus",
     "Apollon77",
-    "BuZZy1337",
-    "iobroker-community-adapters <iobroker-community-adapters@gmx.de>"
+    "BuZZy1337"
   ],
   "homepage": "https://github.com/iobroker-community-adapters/ioBroker.feiertage",
   "license": "MIT",
@@ -51,7 +51,6 @@
     "admin/",
     "build/",
     "docs/",
-    "img/",
     "io-package.json",
     "LICENSE"
   ],

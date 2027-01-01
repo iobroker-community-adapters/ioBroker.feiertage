@@ -4,8 +4,10 @@
 declare global {
     namespace ioBroker {
         interface AdapterConfig {
-            // One entry for each holiday, e.g. enable_neujahr. Missing until the settings are saved for the first time.
+            // One entry for each holiday, e.g. enable_neujahr. If it is missing, the default of the list counts.
             [key: `enable_${string}`]: boolean | 'true' | 'false' | undefined;
+            // Write the names without the text in brackets
+            hideComments?: boolean;
         }
     }
 }
