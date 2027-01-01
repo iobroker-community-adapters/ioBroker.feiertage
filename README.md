@@ -60,6 +60,8 @@ The states with a German ID always contain the German holiday name. The others u
     ### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
+- (copilot) Adapter requires js-controller >= 7.2.5 now
+- (copilot) Adapter requires admin >= 8.3.5 now
 - (Schimi1983) New settings page in all languages: the days are sorted into groups that can be opened and closed, and show when they are and where they are valid [#435, #276, #171]
 - (Schimi1983) New option to hide the additions in brackets in the holiday names [#188]
 - (Schimi1983) The user guides in German and English have been rewritten
