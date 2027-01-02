@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "feiertage",
-    "version": "1.6.0",
+    "version": "1.7.0",
     "news": {
+      "1.7.0": {
+        "en": "Adapter requires js-controller >= 7.2.5 now\nAdapter requires admin >= 8.3.5 now\nNew settings page in all languages: the days are sorted into groups that can be opened and closed, and show when they are and where they are valid\nNew option to hide the additions in brackets in the holiday names\nThe user guides in German and English have been rewritten\nDependencies have been updated",
+        "de": "Der Adapter benötigt jetzt js-controller >= 7.2.5\nDer Adapter benötigt jetzt admin >= 8.3.5\nNeue Einstellungsseite in allen Sprachen: Die Tage sind in Gruppen sortiert, die sich auf- und zuklappen lassen, und zeigen, wann sie sind und wo sie gelten\nNeue Option, um die Zusätze in Klammern in den Feiertagsnamen auszublenden\nDie Anleitungen auf Deutsch und Englisch wurden neu geschrieben\nAbhängigkeiten wurden aktualisiert",
+        "ru": "Теперь адаптеру требуется js-controller >= 7.2.5\nТеперь адаптеру требуется admin >= 8.3.5\nНовая страница настроек на всех языках: дни распределены по группам, которые можно раскрывать и сворачивать, и показывают, когда они бывают и где действуют\nНовая опция, чтобы скрыть дополнения в скобках в названиях праздников\nРуководства пользователя на немецком и английском языках написаны заново\nЗависимости обновлены",
+        "pt": "O adaptador requer agora js-controller >= 7.2.5\nO adaptador requer agora admin >= 8.3.5\nNova página de configurações em todos os idiomas: os dias estão organizados em grupos que podem ser abertos e fechados e mostram quando são e onde se aplicam\nNova opção para ocultar os acréscimos entre parênteses nos nomes dos feriados\nOs guias do utilizador em alemão e inglês foram reescritos\nAs dependências foram atualizadas",
+        "nl": "De adapter vereist nu js-controller >= 7.2.5\nDe adapter vereist nu admin >= 8.3.5\nNieuwe instellingenpagina in alle talen: de dagen zijn gesorteerd in groepen die open en dicht kunnen en tonen wanneer ze zijn en waar ze gelden\nNieuwe optie om de toevoegingen tussen haakjes in de namen van de feestdagen te verbergen\nDe handleidingen in het Duits en Engels zijn herschreven\nAfhankelijkheden zijn bijgewerkt",
+        "fr": "L'adaptateur nécessite désormais js-controller >= 7.2.5\nL'adaptateur nécessite désormais admin >= 8.3.5\nNouvelle page de configuration dans toutes les langues : les jours sont classés en groupes que l'on peut ouvrir et fermer, et indiquent quand ils ont lieu et où ils s'appliquent\nNouvelle option pour masquer les ajouts entre parenthèses dans les noms des jours fériés\nLes guides d'utilisation en allemand et en anglais ont été réécrits\nLes dépendances ont été mises à jour",
+        "it": "L'adattatore richiede ora js-controller >= 7.2.5\nL'adattatore richiede ora admin >= 8.3.5\nNuova pagina delle impostazioni in tutte le lingue: i giorni sono ordinati in gruppi che si possono aprire e chiudere e mostrano quando cadono e dove valgono\nNuova opzione per nascondere le aggiunte tra parentesi nei nomi delle festività\nLe guide per l'utente in tedesco e inglese sono state riscritte\nLe dipendenze sono state aggiornate",
+        "es": "El adaptador requiere ahora js-controller >= 7.2.5\nEl adaptador requiere ahora admin >= 8.3.5\nNueva página de configuración en todos los idiomas: los días están ordenados en grupos que se pueden abrir y cerrar y muestran cuándo son y dónde se aplican\nNueva opción para ocultar los añadidos entre paréntesis en los nombres de los festivos\nLas guías de usuario en alemán e inglés se han reescrito\nSe han actualizado las dependencias",
+        "pl": "Adapter wymaga teraz js-controller >= 7.2.5\nAdapter wymaga teraz admin >= 8.3.5\nNowa strona ustawień we wszystkich językach: dni są podzielone na grupy, które można rozwijać i zwijać, i pokazują, kiedy wypadają i gdzie obowiązują\nNowa opcja ukrywania dopisków w nawiasach w nazwach świąt\nInstrukcje obsługi w języku niemieckim i angielskim zostały napisane od nowa\nZaktualizowano zależności",
+        "uk": "Тепер адаптеру потрібен js-controller >= 7.2.5\nТепер адаптеру потрібен admin >= 8.3.5\nНова сторінка налаштувань усіма мовами: дні розподілені за групами, які можна розгортати і згортати, і показують, коли вони бувають і де діють\nНова опція, щоб приховати доповнення в дужках у назвах свят\nПосібники користувача німецькою та англійською мовами написано заново\nЗалежності оновлено",
+        "zh-cn": "适配器现在需要 js-controller >= 7.2.5\n适配器现在需要 admin >= 8.3.5\n所有语言的全新设置页面：节日按可展开和折叠的分组排列，并显示其日期和适用地区\n新选项：隐藏节日名称中括号内的附加说明\n德语和英语用户指南已重写\n依赖项已更新"
+      },
       "1.6.0": {
         "en": "Adapter requires node.js >= 22.22.2 now\nThe adapter is written in TypeScript now. It can only be installed from npm, no longer directly from GitHub",
         "de": "Der Adapter benötigt jetzt node.js >= 22.22.2\nDer Adapter ist jetzt in TypeScript geschrieben. Er kann nur noch über npm installiert werden, nicht mehr direkt von GitHub",
@@ -80,19 +93,6 @@
         "pl": "Adapter wymaga node.js 18 i sterownika js- > = 5 teraz\nZaktualizowano zależności",
         "uk": "Адаптер вимагає node.js 18 і js-controller >= 5 тепер\nЗалежність було оновлено",
         "zh-cn": "适配器需要节点.js 18和js控制器 QQ 现在5号\n依赖关系已更新"
-      },
-      "1.1.4": {
-        "en": "Fixed description for Saxony from SA to SN",
-        "de": "Beschreibung für Sachsen von SA nach SN",
-        "ru": "Фиксированное описание для Saxony от SA до SN",
-        "pt": "Descrição fixa para a Saxónia de SA a SN",
-        "nl": "Beschrijving van Saxony tot SN",
-        "fr": "Description fixe pour la Saxe de SA à SN",
-        "it": "Descrizione fissa per Sassonia da SA a SN",
-        "es": "Descripción fija para Sajonia de SA a SN",
-        "pl": "Opis Saksonii z SA do SN",
-        "uk": "Фіксований опис для Саксонії від SA до SN",
-        "zh-cn": "SA至SNaxony的固定说明"
       }
     },
     "titleLang": {

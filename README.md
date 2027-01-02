@@ -59,7 +59,7 @@ The states with a German ID always contain the German holiday name. The others u
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 1.7.0 (2027-01-02)
 - (copilot) Adapter requires js-controller >= 7.2.5 now
 - (copilot) Adapter requires admin >= 8.3.5 now
 - (Schimi1983) New settings page in all languages: the days are sorted into groups that can be opened and closed, and show when they are and where they are valid [#435, #276, #171]
@@ -89,10 +89,6 @@ The states with a German ID always contain the German holiday name. The others u
 - (copilot) Adapter requires js-controller >= 6.0.11 now
 - (copilot) Adapter requires admin >= 7.6.17 now
 - (mcm1957) Dependencies have been updated
-
-### 1.2.1 (2025-01-04)
-* (Diginix) 2.1. has been incorrectly considered to be an holiday. This has been fixed. [#289, #132]
-* (mcm1957) Dependencies have been updated
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 
