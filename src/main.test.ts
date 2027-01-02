@@ -196,6 +196,24 @@ describe('feiertage', () => {
             });
         }
 
+        it('finds holidays of the last year as yesterday', async () => {
+            // Dec 31 is a different day of the year in the leap year 2028
+            for (const year of [2027, 2028, 2029]) {
+                let states = await runOn(`${year}-01-01`, ['silvester', 'neujahr']);
+                assert.equal(states['gestern.boolean'], true);
+                assert.equal(states['gestern.Name'], 'Silvester');
+                assert.equal(states['yesterday.boolean'], true);
+                assert.equal(states['yesterday.name'], 'Silvester');
+
+                states = await runOn(`${year}-01-02`, ['silvester', 'neujahr']);
+                assert.equal(states['gestern.Name'], 'Neujahr');
+
+                states = await runOn(`${year}-01-03`, ['silvester', 'neujahr']);
+                assert.equal(states['gestern.boolean'], false);
+                assert.equal(states['yesterday.name'], '');
+            }
+        });
+
         it('uses Easter of the next year for the next holiday', async () => {
             const states = await runOn('2026-04-04', ['karfreitag']);
             assert.equal(states['naechster.Name'], 'Karfreitag');

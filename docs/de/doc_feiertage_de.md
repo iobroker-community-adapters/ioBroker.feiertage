@@ -194,6 +194,8 @@ Bezeichnung. Beide werden immer zusammen aktualisiert.
 
 | Deutsch               | Englisch                | Inhalt                                                  |
 |-----------------------|-------------------------|---------------------------------------------------------|
+| `gestern.boolean`     | `yesterday.boolean`     | `true`, wenn gestern ein Feiertag war, sonst `false`    |
+| `gestern.Name`        | `yesterday.name`        | Name des Feiertags, leer an anderen Tagen               |
 | `heute.boolean`       | `today.boolean`         | `true`, wenn heute ein Feiertag ist, sonst `false`      |
 | `heute.Name`          | `today.name`            | Name des Feiertags, leer an anderen Tagen               |
 | `morgen.boolean`      | `tomorrow.boolean`      | `true`, wenn morgen ein Feiertag ist, sonst `false`     |
@@ -239,6 +241,22 @@ ist.
 
 In Blockly geht das genauso: im Zeitplan mit einem „falls“-Baustein prüfen, ob
 `feiertage.0.heute.boolean` den Wert `falsch` hat.
+
+### Brückentage erkennen
+
+Ein Brückentag liegt zwischen einem Feiertag und dem Wochenende. Die Gruppe
+„Brückentage“ in den Einstellungen enthält nur drei davon. Alle anderen erkennt ein
+Skript so:
+
+```js
+const isHoliday = day => getState(`feiertage.0.${day}.boolean`).val;
+const weekday = new Date().getDay(); // 1 = Montag, 5 = Freitag
+const isBridgeDay =
+    !isHoliday('heute') &&
+    ((weekday === 1 && isHoliday('morgen')) || (weekday === 5 && isHoliday('gestern')));
+```
+
+Dabei zählen alle angekreuzten Tage, also zum Beispiel auch der Nikolaustag.
 
 ### Rollläden mit dem Adapter Shuttercontrol
 

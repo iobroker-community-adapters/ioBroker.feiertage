@@ -242,6 +242,41 @@
   "objects": [],
   "instanceObjects": [
     {
+      "_id": "gestern",
+      "type": "channel",
+      "common": {
+        "role": "day",
+        "name": ""
+      },
+      "native": {}
+    },
+    {
+      "_id": "gestern.Name",
+      "type": "state",
+      "common": {
+        "name": "Feiertag gestern - Name",
+        "desc": "Welcher Feiertag war gestern?",
+        "type": "string",
+        "role": "text",
+        "read": true,
+        "write": false
+      },
+      "native": {}
+    },
+    {
+      "_id": "gestern.boolean",
+      "type": "state",
+      "common": {
+        "name": "Feiertag gestern?",
+        "desc": "War gestern ein Feiertag?",
+        "type": "boolean",
+        "role": "sensor",
+        "read": true,
+        "write": false
+      },
+      "native": {}
+    },
+    {
       "_id": "heute",
       "type": "channel",
       "common": {
@@ -390,6 +425,41 @@
         "type": "number",
         "unit": "d",
         "role": "value.interval",
+        "read": true,
+        "write": false
+      },
+      "native": {}
+    },
+    {
+      "_id": "yesterday",
+      "type": "channel",
+      "common": {
+        "role": "day",
+        "name": ""
+      },
+      "native": {}
+    },
+    {
+      "_id": "yesterday.name",
+      "type": "state",
+      "common": {
+        "name": "Holiday yesterday - Name",
+        "desc": "Which holiday was yesterday?",
+        "type": "string",
+        "role": "text",
+        "read": true,
+        "write": false
+      },
+      "native": {}
+    },
+    {
+      "_id": "yesterday.boolean",
+      "type": "state",
+      "common": {
+        "name": "Holiday yesterday?",
+        "desc": "Was yesterday a holiday?",
+        "type": "boolean",
+        "role": "sensor",
         "read": true,
         "write": false
       },

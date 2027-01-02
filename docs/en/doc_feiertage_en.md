@@ -189,6 +189,8 @@ always updated together.
 
 | English                 | German                | Content                                                          |
 |-------------------------|-----------------------|------------------------------------------------------------------|
+| `yesterday.boolean`     | `gestern.boolean`     | `true` if yesterday was a holiday, otherwise `false`             |
+| `yesterday.name`        | `gestern.Name`        | Name of the holiday, empty on other days                         |
 | `today.boolean`         | `heute.boolean`       | `true` if today is a holiday, otherwise `false`                  |
 | `today.name`            | `heute.Name`          | Name of the holiday, empty on other days                         |
 | `tomorrow.boolean`      | `morgen.boolean`      | `true` if tomorrow is a holiday, otherwise `false`               |
@@ -232,6 +234,21 @@ open the shutter and look at its state under **Objects**.
 
 The same works in Blockly: use an "if" block in the schedule and check whether
 `feiertage.0.today.boolean` is `false`.
+
+### Detect bridge days
+
+A bridge day is between a holiday and the weekend. The group "Bridge days" in the
+settings contains only three of them. A script detects all others like this:
+
+```js
+const isHoliday = day => getState(`feiertage.0.${day}.boolean`).val;
+const weekday = new Date().getDay(); // 1 = Monday, 5 = Friday
+const isBridgeDay =
+    !isHoliday('today') &&
+    ((weekday === 1 && isHoliday('tomorrow')) || (weekday === 5 && isHoliday('yesterday')));
+```
+
+All ticked days count here, for example also St Nicholas' Day.
 
 ### Shutters with the adapter Shuttercontrol
 

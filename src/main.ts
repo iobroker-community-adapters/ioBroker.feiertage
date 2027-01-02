@@ -40,6 +40,7 @@ class Feiertage extends utils.Adapter {
             return false;
         }
 
+        await this.writeDay('gestern', 'yesterday', -1);
         await this.writeDay('heute', 'today', 0);
         await this.writeDay('morgen', 'tomorrow', 1);
         await this.writeDay('uebermorgen', 'aftertomorrow', 2);
@@ -70,7 +71,7 @@ class Feiertage extends utils.Adapter {
      *
      * @param idDe - German channel
      * @param idEn - English channel
-     * @param days - days from today
+     * @param days - days from today, negative for the past
      */
     private async writeDay(idDe: string, idEn: string, days: number): Promise<void> {
         const name = this.getHolidayInDays(days);
@@ -82,11 +83,11 @@ class Feiertage extends utils.Adapter {
 
     /** Without any selected holiday the values of the last run must not stay */
     private async clearStates(): Promise<void> {
-        for (const id of ['heute', 'morgen', 'uebermorgen']) {
+        for (const id of ['gestern', 'heute', 'morgen', 'uebermorgen']) {
             await this.setState(`${id}.Name`, '', true);
             await this.setState(`${id}.boolean`, false, true);
         }
-        for (const id of ['today', 'tomorrow', 'aftertomorrow']) {
+        for (const id of ['yesterday', 'today', 'tomorrow', 'aftertomorrow']) {
             await this.setState(`${id}.name`, '', true);
             await this.setState(`${id}.boolean`, false, true);
         }
@@ -100,7 +101,7 @@ class Feiertage extends utils.Adapter {
     /**
      * Calendar date a number of days from today (noon, so a clock change cannot move the date)
      *
-     * @param days - days from today
+     * @param days - days from today, negative for the past
      */
     private getDateInDays(days: number): Date {
         return new Date(this.today.getFullYear(), this.today.getMonth(), this.today.getDate() + days, 12);
@@ -109,7 +110,7 @@ class Feiertage extends utils.Adapter {
     /**
      * Name of the holiday a number of days from today, always calculated with the year of that date
      *
-     * @param days - days from today
+     * @param days - days from today, negative for the past
      * @param lang - language, default is the system language
      */
     private getHolidayInDays(days: number, lang: ioBroker.Languages = this.lang): string {
