@@ -40,6 +40,7 @@ class Feiertage extends utils.Adapter {
             return false;
         }
 
+        await this.writeDay('gestern', 'yesterday', -1);
         await this.writeDay('heute', 'today', 0);
         await this.writeDay('morgen', 'tomorrow', 1);
         await this.writeDay('uebermorgen', 'aftertomorrow', 2);
@@ -70,7 +71,7 @@ class Feiertage extends utils.Adapter {
      *
      * @param idDe - German channel
      * @param idEn - English channel
-     * @param days - days from today
+     * @param days - days from today, negative for the past
      */
     private async writeDay(idDe: string, idEn: string, days: number): Promise<void> {
         const name = this.getHolidayInDays(days);
@@ -82,11 +83,11 @@ class Feiertage extends utils.Adapter {
 
     /** Without any selected holiday the values of the last run must not stay */
     private async clearStates(): Promise<void> {
-        for (const id of ['heute', 'morgen', 'uebermorgen']) {
+        for (const id of ['gestern', 'heute', 'morgen', 'uebermorgen']) {
             await this.setState(`${id}.Name`, '', true);
             await this.setState(`${id}.boolean`, false, true);
         }
-        for (const id of ['today', 'tomorrow', 'aftertomorrow']) {
+        for (const id of ['yesterday', 'today', 'tomorrow', 'aftertomorrow']) {
             await this.setState(`${id}.name`, '', true);
             await this.setState(`${id}.boolean`, false, true);
         }
@@ -100,23 +101,26 @@ class Feiertage extends utils.Adapter {
     /**
      * Calendar date a number of days from today (noon, so a clock change cannot move the date)
      *
-     * @param days - days from today
+     * @param days - days from today, negative for the past
      */
     private getDateInDays(days: number): Date {
         return new Date(this.today.getFullYear(), this.today.getMonth(), this.today.getDate() + days, 12);
     }
 
     /**
-     * Name of the holiday a number of days from today, always calculated with the year of that date
+     * Name of the holiday a number of days from today, always calculated with the year of that date.
+     * If there is more than one, all names are joined with " / ".
      *
-     * @param days - days from today
+     * @param days - days from today, negative for the past
      * @param lang - language, default is the system language
      */
     private getHolidayInDays(days: number, lang: ioBroker.Languages = this.lang): string {
         const date = this.getDateInDays(days);
         const year = date.getFullYear();
         const day = this.getDayOfYear(year, date.getMonth(), date.getDate());
-        return this.getHoliday(day, this.getIsLeap(year), this.getEastern(year), this.getAdvent4(year), year, lang);
+        return this.getHolidays(day, this.getIsLeap(year), this.getEastern(year), this.getAdvent4(year), year)
+            .map(h => this.getName(h, lang))
+            .join(' / ');
     }
 
     /**
@@ -164,27 +168,19 @@ class Feiertage extends utils.Adapter {
     }
 
     /**
-     * Name of the first enabled holiday on a day of the year, empty if there is none
+     * Keys of all enabled holidays on a day of the year, in the order of the list
      *
      * @param day - day of the year
      * @param isLeap - 1 in a leap year, otherwise 0
      * @param easter - Easter Sunday as day of the year
      * @param advent4 - 4th Sunday in Advent as day of the year
      * @param year - full year
-     * @param lang - language of the name
      */
-    private getHoliday(
-        day: number,
-        isLeap: number,
-        easter: number,
-        advent4: number,
-        year: number,
-        lang: ioBroker.Languages,
-    ): string {
-        for (const h in holidays) {
+    private getHolidays(day: number, isLeap: number, easter: number, advent4: number, year: number): string[] {
+        return Object.keys(holidays).filter(h => {
             const { enabled, offset, easterOffset, advent4Offset, april30Offset, michaelisOffset } = holidays[h];
             if (!enabled) {
-                continue;
+                return false;
             }
             let match: number | undefined;
             if (offset !== undefined) {
@@ -198,12 +194,8 @@ class Feiertage extends utils.Adapter {
             } else if (michaelisOffset !== undefined) {
                 match = this.getDayOfYear(year, 8, 29) - new Date(year, 8, 29).getDay() + michaelisOffset;
             }
-            if (match === day) {
-                return this.getName(h, lang);
-            }
-        }
-
-        return '';
+            return match === day;
+        });
     }
 
     private getIsLeap(year: number): number {

@@ -6,7 +6,7 @@ The adapter shows whether today, tomorrow or the day after tomorrow is a holiday
 and when the next one is. This makes it possible, for example, to control alarm
 clocks, heating or shutters differently on holidays than on working days.
 
-The days that count as holidays are selected in the settings. There are 53 days
+The days that count as holidays are selected in the settings. There are 55 days
 from Germany, Austria, Switzerland and Italy to choose from. Everything is
 calculated on your own computer. No account and no online service is needed.
 
@@ -119,6 +119,7 @@ year". An empty field means: not a public holiday there.
 | Corpus Christi                     | Thursday in May or June  | yes     | varies by canton      |                  |
 | National Day Switzerland           | 1 August                 |         | yes                   |                  |
 | Assumption of Mary                 | 15 August                | yes     | varies by canton      | yes              |
+| Saint Francis Day Italy            | 4 October                |         |                       | yes, since 2026  |
 | National Day Austria               | 26 October               | yes     |                       |                  |
 | All Saints' Day                    | 1 November               | yes     | varies by canton      | yes              |
 | Feast of the Immaculate Conception | 8 December               | yes     | varies by canton      | yes              |
@@ -149,7 +150,6 @@ Switzerland, Christmas Day and 2nd Christmas Day.
 Some holidays are not available in the adapter, for example:
 
 - Berlin: 17 June 2028, a holiday in this year only
-- Italy: 4 October, a holiday again from 2026
 - several cantons: Berchtold's Day (2 January) and Saint Joseph's Day (19 March)
 - single cantons: 1 March (Neuchâtel), Fahrtsfest (Glarus), Jeûne genevois (Geneva)
   and Lundi du Jeûne fédéral (Vaud)
@@ -189,6 +189,8 @@ always updated together.
 
 | English                 | German                | Content                                                          |
 |-------------------------|-----------------------|------------------------------------------------------------------|
+| `yesterday.boolean`     | `gestern.boolean`     | `true` if yesterday was a holiday, otherwise `false`             |
+| `yesterday.name`        | `gestern.Name`        | Name of the holiday, empty on other days                         |
 | `today.boolean`         | `heute.boolean`       | `true` if today is a holiday, otherwise `false`                  |
 | `today.name`            | `heute.Name`          | Name of the holiday, empty on other days                         |
 | `tomorrow.boolean`      | `morgen.boolean`      | `true` if tomorrow is a holiday, otherwise `false`               |
@@ -233,6 +235,29 @@ open the shutter and look at its state under **Objects**.
 The same works in Blockly: use an "if" block in the schedule and check whether
 `feiertage.0.today.boolean` is `false`.
 
+### Detect bridge days
+
+A bridge day is between a holiday and the weekend. The group "Bridge days" in the
+settings contains only three of them. A script detects all others like this:
+
+```js
+const isHoliday = day => getState(`feiertage.0.${day}.boolean`).val;
+
+schedule('30 6 * * 1-5', () => {
+    const weekday = new Date().getDay(); // 1 = Monday, 5 = Friday
+    const isBridgeDay =
+        (weekday === 1 && isHoliday('tomorrow')) || (weekday === 5 && isHoliday('yesterday'));
+    if (!isHoliday('today') && !isBridgeDay) {
+        setState('0_userdata.0.shutter', 100); // 100 = fully open
+    }
+});
+```
+
+This script replaces the one from the first example. The shutters then stay closed at
+6:30 on holidays and on bridge days.
+
+All ticked days count here, for example also St Nicholas' Day.
+
 ### Shutters with the adapter Shuttercontrol
 
 No script is needed with the adapter
@@ -266,8 +291,17 @@ enabled".
 
 ### Two ticked days are on the same date
 
-Only one of the two names is in the state then. On 24 December 2028, for example,
-this is "4th Advent" and not "Christmas Eve". `today.boolean` is correct anyway.
+Both names are in the state then, separated by a slash. On 3 October 2027, for
+example, this is `Harvest festival / Day of German unity`. Scripts that compare a
+name should therefore split the text at the slash first:
+
+```js
+const names = getState('feiertage.0.today.name').val.split(' / ');
+const isUnityDay = names.includes('Day of German unity');
+```
+
+The whole name must match, including an addition in brackets such as
+`Epiphany (BW, BY, ST)` if it is not hidden.
 
 ### A day is missing
 

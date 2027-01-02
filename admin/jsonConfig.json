@@ -229,7 +229,7 @@
         "_neighbours": {
             "type": "panel",
             "collapsable": true,
-            "label": "More public holidays in Austria, Switzerland and Italy – ${[data.enable_itatderbefreiung, data.enable_itanationalday, data.enable_suinationaltag, data.enable_autnationaltag, data.enable_mempfaengnis].filter(Boolean).length} of 5 ticked",
+            "label": "More public holidays in Austria, Switzerland and Italy – ${[data.enable_itatderbefreiung, data.enable_itanationalday, data.enable_suinationaltag, data.enable_itafranziskus, data.enable_autnationaltag, data.enable_mempfaengnis].filter(Boolean).length} of 6 ticked",
             "items": {
                 "enable_itatderbefreiung": {
                     "type": "checkbox",
@@ -255,6 +255,16 @@
                     "type": "checkbox",
                     "label": "National Day Switzerland",
                     "help": "1 August · Switzerland",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 4
+                },
+                "enable_itafranziskus": {
+                    "type": "checkbox",
+                    "label": "Saint Francis Day Italy",
+                    "help": "4 October · Italy",
                     "xs": 12,
                     "sm": 6,
                     "md": 6,
@@ -343,7 +353,7 @@
         "_church": {
             "type": "panel",
             "collapsable": true,
-            "label": "Church days (mostly not public holidays) – ${[data.enable_palmsonntag, data.enable_gruendonnerstag, data.enable_ostersonntag, data.enable_pfingstsonntag, data.enable_michaelistag, data.enable_erntedankfest, data.enable_allerseelen, data.enable_martinstag, data.enable_totensonntag].filter(Boolean).length} of 9 ticked",
+            "label": "Church days (mostly not public holidays) – ${[data.enable_palmsonntag, data.enable_gruendonnerstag, data.enable_karsamstag, data.enable_ostersonntag, data.enable_pfingstsonntag, data.enable_michaelistag, data.enable_erntedankfest, data.enable_allerseelen, data.enable_martinstag, data.enable_totensonntag].filter(Boolean).length} of 10 ticked",
             "items": {
                 "enable_palmsonntag": {
                     "type": "checkbox",
@@ -359,6 +369,16 @@
                     "type": "checkbox",
                     "label": "Holy Thursday",
                     "help": "Thursday in March or April",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 4
+                },
+                "enable_karsamstag": {
+                    "type": "checkbox",
+                    "label": "Holy Saturday",
+                    "help": "Saturday in March or April",
                     "xs": 12,
                     "sm": 6,
                     "md": 6,

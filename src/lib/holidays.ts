@@ -29,7 +29,7 @@ export interface Holiday {
     michaelisOffset?: number;
 }
 
-/** All holidays by their key. If two holidays fall on the same day, the first enabled one counts. */
+/** All holidays by their key. If two enabled holidays fall on the same day, their names are shown in this order. */
 export const holidays: Record<string, Holiday> = {
     neujahr: {
         enabled: true,
@@ -116,6 +116,13 @@ export const holidays: Record<string, Holiday> = {
         de: 'Karfreitag',
         ru: 'Великая пятница',
         easterOffset: -2,
+    },
+    karsamstag: {
+        enabled: false,
+        en: 'Holy Saturday',
+        de: 'Karsamstag',
+        ru: 'Великая суббота',
+        easterOffset: -1,
     },
     ostersonntag: {
         enabled: true,
@@ -283,6 +290,13 @@ export const holidays: Record<string, Holiday> = {
         de: 'Tag der deutschen Einheit',
         ru: 'День объединения Германии',
         offset: 275,
+    },
+    itafranziskus: {
+        enabled: false,
+        en: 'Saint Francis Day Italy',
+        de: 'Tag des Franz von Assisi in Italien',
+        ru: 'День святого Франциска Ассизского (Италия)',
+        offset: 276,
     },
     autnationaltag: {
         enabled: false,

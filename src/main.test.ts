@@ -66,6 +66,7 @@ weltfrauentag | Weltfrauentag | междунаро́дный же́нский д
 palmsonntag | Palmsonntag | Ве́рбное Воскресе́нье | Palm Sunday
 gruendonnerstag | Gründonnerstag | Вели́кий четве́рг | Holy Thursday
 karfreitag | Karfreitag | Великая пятница | Good Friday
+karsamstag | Karsamstag | Великая суббота | Holy Saturday
 ostersonntag | Ostersonntag | Католическая пасха - Воскресение | Easter Sunday
 ostermontag | Ostermontag | Католическая пасха - Понедельник | Easter Monday
 itatderbefreiung | Tag der Befreiung in Italien | день освобождения (Италия) | Liberation Day Italy
@@ -89,6 +90,7 @@ wkinder | Weltkindertag (Thüringen) | Всемирный день защиты 
 michaelistag | Michaelistag | ??? | Michaelmas
 erntedankfest | Erntedankfest | пра́здник урожа́я | Harvest festival
 einheitstag | Tag der deutschen Einheit | День объединения Германии | Day of German unity
+itafranziskus | Tag des Franz von Assisi in Italien | День святого Франциска Ассизского (Италия) | Saint Francis Day Italy
 autnationaltag | Nationalfeiertag in Österreich | Австрийский национальный день | National Day Austria
 reformationstag | Reformationstag (BB, HB, HH, MV, NI, SN, SH, ST, TH) | День Реформации (Хэллоуин) (BB, HB, HH, MV, NI, SN, SH, ST, TH) | Reformation Day (BB, HB, HH, MV, NI, SN, SH, ST, TH)
 allerheiligen | Allerheiligen (BW, BY, NW, RP, SL) | День всех святых (Хэллоуин) (BW, BY, NW, RP, SL) | All Saints' Day (BW, BY, NW, RP, SL)
@@ -194,6 +196,24 @@ describe('feiertage', () => {
             });
         }
 
+        it('finds holidays of the last year as yesterday', async () => {
+            // Dec 31 is a different day of the year in the leap year 2028
+            for (const year of [2027, 2028, 2029]) {
+                let states = await runOn(`${year}-01-01`, ['silvester', 'neujahr']);
+                assert.equal(states['gestern.boolean'], true);
+                assert.equal(states['gestern.Name'], 'Silvester');
+                assert.equal(states['yesterday.boolean'], true);
+                assert.equal(states['yesterday.name'], 'Silvester');
+
+                states = await runOn(`${year}-01-02`, ['silvester', 'neujahr']);
+                assert.equal(states['gestern.Name'], 'Neujahr');
+
+                states = await runOn(`${year}-01-03`, ['silvester', 'neujahr']);
+                assert.equal(states['gestern.boolean'], false);
+                assert.equal(states['yesterday.name'], '');
+            }
+        });
+
         it('uses Easter of the next year for the next holiday', async () => {
             const states = await runOn('2026-04-04', ['karfreitag']);
             assert.equal(states['naechster.Name'], 'Karfreitag');
@@ -220,6 +240,7 @@ describe('feiertage', () => {
         const dates = {
             2024: {
                 rosenmontag: '02-12',
+                karsamstag: '03-30',
                 ostersonntag: '03-31',
                 muttertag: '05-12',
                 erntedankfest: '10-06',
@@ -228,6 +249,7 @@ describe('feiertage', () => {
             },
             2025: {
                 rosenmontag: '03-03',
+                karsamstag: '04-19',
                 ostersonntag: '04-20',
                 muttertag: '05-11',
                 erntedankfest: '10-05',
@@ -236,6 +258,7 @@ describe('feiertage', () => {
             },
             2026: {
                 rosenmontag: '02-16',
+                karsamstag: '04-04',
                 ostersonntag: '04-05',
                 muttertag: '05-10',
                 erntedankfest: '10-04',
@@ -245,6 +268,7 @@ describe('feiertage', () => {
             // Dec 25 is a Sunday
             2033: {
                 rosenmontag: '02-28',
+                karsamstag: '04-16',
                 ostersonntag: '04-17',
                 muttertag: '05-08',
                 erntedankfest: '10-02',
@@ -259,6 +283,14 @@ describe('feiertage', () => {
                     assert.equal(states['heute.boolean'], true, `${key} on ${year}-${day}`);
                 }
             });
+        }
+    });
+
+    it('finds Saint Francis Day on Oct 4, also in a leap year', async () => {
+        for (const year of [2026, 2027, 2028]) {
+            const states = await runOn(`${year}-10-03`, ['itafranziskus']);
+            assert.equal(states['heute.boolean'], false);
+            assert.equal(states['naechster.Datum'], `04.10.${year}`);
         }
     });
 
@@ -316,6 +348,29 @@ describe('feiertage', () => {
             const states = await runOn('2026-01-06', ['dreikoenige'], 'fr');
             assert.equal(states['heute.Name'], `${de} ${comment_de}`);
             assert.equal(states['today.name'], `${en} ${comment_en}`);
+        });
+
+        it('have both names if two holidays are on the same day', async () => {
+            const keys = ['einheitstag', 'erntedankfest'];
+            let states = await runOn('2027-10-03', keys, 'en');
+            assert.equal(states['heute.Name'], 'Erntedankfest / Tag der deutschen Einheit');
+            assert.equal(states['today.name'], 'Harvest festival / Day of German unity');
+            assert.equal(states['today.boolean'], true);
+
+            states = await runOn('2027-10-01', keys);
+            assert.equal(states['uebermorgen.Name'], 'Erntedankfest / Tag der deutschen Einheit');
+            assert.equal(states['naechster.Name'], 'Erntedankfest / Tag der deutschen Einheit');
+            assert.equal(states['naechster.Datum'], '03.10.2027');
+            assert.equal(states['naechster.Dauer'], 2);
+
+            // each name loses its own addition with "hideComments"
+            for (const [hideComments, name] of [
+                [false, 'Tag der Befreiung (neue Bundesländer) / Muttertag'],
+                [true, 'Tag der Befreiung / Muttertag'],
+            ] as const) {
+                states = await runOn('2033-05-08', ['tderbefreiung', 'muttertag'], 'de', undefined, 0, hideComments);
+                assert.equal(states['heute.Name'], name);
+            }
         });
 
         it('never contains "undefined"', async () => {

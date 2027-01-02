@@ -7,7 +7,7 @@ der nächste kommt. Damit lassen sich zum Beispiel Wecker, Heizung oder Rollläd
 an Feiertagen anders steuern als an Werktagen.
 
 Welche Tage als Feiertag zählen, wird in den Einstellungen ausgewählt. Zur Wahl
-stehen 53 Tage aus Deutschland, Österreich, der Schweiz und Italien. Alles wird
+stehen 55 Tage aus Deutschland, Österreich, der Schweiz und Italien. Alles wird
 auf dem eigenen Rechner berechnet. Ein Konto oder ein Online-Dienst ist nicht
 nötig.
 
@@ -106,26 +106,27 @@ Diese Tabelle enthält alle gesetzlichen Feiertage, die sich ankreuzen lassen. I
 Einstellungen stehen sie in den ersten drei Gruppen, nur Silvester steht in der Gruppe
 „Advent und Jahresende“. Ein leeres Feld bedeutet: dort kein gesetzlicher Feiertag.
 
-| Tag                             | Datum                       | Österreich | Schweiz         | Italien      |
-|---------------------------------|-----------------------------|------------|-----------------|--------------|
-| Neujahr                         | 1. Januar                   | ja         | ja              | ja           |
-| Heilige Drei Könige             | 6. Januar                   | ja         | je nach Kanton  | ja           |
-| Karfreitag                      | Freitag im März oder April  |            | je nach Kanton  |              |
-| Ostermontag                     | Montag im März oder April   | ja         | je nach Kanton  | ja           |
-| Tag der Befreiung in Italien    | 25. April                   |            |                 | ja           |
-| Tag der Arbeit                  | 1. Mai                      | ja         | je nach Kanton  | ja           |
-| Christi Himmelfahrt             | Donnerstag im Mai oder Juni | ja         | ja              |              |
-| Pfingstmontag                   | Montag im Mai oder Juni     | ja         | je nach Kanton  | nur Südtirol |
-| Tag der Republik in Italien     | 2. Juni                     |            |                 | ja           |
-| Fronleichnam                    | Donnerstag im Mai oder Juni | ja         | je nach Kanton  |              |
-| Nationalfeiertag in der Schweiz | 1. August                   |            | ja              |              |
-| Mariä Himmelfahrt               | 15. August                  | ja         | je nach Kanton  | ja           |
-| Nationalfeiertag in Österreich  | 26. Oktober                 | ja         |                 |              |
-| Allerheiligen                   | 1. November                 | ja         | je nach Kanton  | ja           |
-| Mariä Empfängnis                | 8. Dezember                 | ja         | je nach Kanton  | ja           |
-| 1. Weihnachtstag                | 25. Dezember                | ja         | ja              | ja           |
-| 2. Weihnachtstag                | 26. Dezember                | ja         | je nach Kanton  | ja           |
-| Silvester                       | 31. Dezember                |            | nur Kanton Genf |              |
+| Tag                                 | Datum                       | Österreich | Schweiz         | Italien       |
+|-------------------------------------|-----------------------------|------------|-----------------|---------------|
+| Neujahr                             | 1. Januar                   | ja         | ja              | ja            |
+| Heilige Drei Könige                 | 6. Januar                   | ja         | je nach Kanton  | ja            |
+| Karfreitag                          | Freitag im März oder April  |            | je nach Kanton  |               |
+| Ostermontag                         | Montag im März oder April   | ja         | je nach Kanton  | ja            |
+| Tag der Befreiung in Italien        | 25. April                   |            |                 | ja            |
+| Tag der Arbeit                      | 1. Mai                      | ja         | je nach Kanton  | ja            |
+| Christi Himmelfahrt                 | Donnerstag im Mai oder Juni | ja         | ja              |               |
+| Pfingstmontag                       | Montag im Mai oder Juni     | ja         | je nach Kanton  | nur Südtirol  |
+| Tag der Republik in Italien         | 2. Juni                     |            |                 | ja            |
+| Fronleichnam                        | Donnerstag im Mai oder Juni | ja         | je nach Kanton  |               |
+| Nationalfeiertag in der Schweiz     | 1. August                   |            | ja              |               |
+| Mariä Himmelfahrt                   | 15. August                  | ja         | je nach Kanton  | ja            |
+| Tag des Franz von Assisi in Italien | 4. Oktober                  |            |                 | ja, seit 2026 |
+| Nationalfeiertag in Österreich      | 26. Oktober                 | ja         |                 |               |
+| Allerheiligen                       | 1. November                 | ja         | je nach Kanton  | ja            |
+| Mariä Empfängnis                    | 8. Dezember                 | ja         | je nach Kanton  | ja            |
+| 1. Weihnachtstag                    | 25. Dezember                | ja         | ja              | ja            |
+| 2. Weihnachtstag                    | 26. Dezember                | ja         | je nach Kanton  | ja            |
+| Silvester                           | 31. Dezember                |            | nur Kanton Genf |               |
 
 Ostersonntag und Pfingstsonntag fallen immer auf einen Sonntag und stehen deshalb
 nicht in der Tabelle.
@@ -152,7 +153,6 @@ der Schweiz, 1. Weihnachtstag und 2. Weihnachtstag.
 Einige Feiertage gibt es im Adapter nicht, zum Beispiel:
 
 - Berlin: 17. Juni 2028, nur in diesem Jahr Feiertag
-- Italien: 4. Oktober, ab 2026 wieder Feiertag
 - mehrere Kantone: Berchtoldstag (2. Januar) und Josefstag (19. März)
 - einzelne Kantone: 1. März (Neuenburg), Fahrtsfest (Glarus), Genfer Bettag (Genf)
   und Bettagsmontag (Waadt)
@@ -194,6 +194,8 @@ Bezeichnung. Beide werden immer zusammen aktualisiert.
 
 | Deutsch               | Englisch                | Inhalt                                                  |
 |-----------------------|-------------------------|---------------------------------------------------------|
+| `gestern.boolean`     | `yesterday.boolean`     | `true`, wenn gestern ein Feiertag war, sonst `false`    |
+| `gestern.Name`        | `yesterday.name`        | Name des Feiertags, leer an anderen Tagen               |
 | `heute.boolean`       | `today.boolean`         | `true`, wenn heute ein Feiertag ist, sonst `false`      |
 | `heute.Name`          | `today.name`            | Name des Feiertags, leer an anderen Tagen               |
 | `morgen.boolean`      | `tomorrow.boolean`      | `true`, wenn morgen ein Feiertag ist, sonst `false`     |
@@ -240,6 +242,30 @@ ist.
 In Blockly geht das genauso: im Zeitplan mit einem „falls“-Baustein prüfen, ob
 `feiertage.0.heute.boolean` den Wert `falsch` hat.
 
+### Brückentage erkennen
+
+Ein Brückentag liegt zwischen einem Feiertag und dem Wochenende. Die Gruppe
+„Brückentage“ in den Einstellungen enthält nur drei davon. Alle anderen erkennt ein
+Skript so:
+
+```js
+const isHoliday = day => getState(`feiertage.0.${day}.boolean`).val;
+
+schedule('30 6 * * 1-5', () => {
+    const weekday = new Date().getDay(); // 1 = Montag, 5 = Freitag
+    const isBridgeDay =
+        (weekday === 1 && isHoliday('morgen')) || (weekday === 5 && isHoliday('gestern'));
+    if (!isHoliday('heute') && !isBridgeDay) {
+        setState('0_userdata.0.rollladen', 100); // 100 = ganz offen
+    }
+});
+```
+
+Dieses Skript ersetzt das Skript aus dem ersten Beispiel. Die Rollläden bleiben damit
+an Feiertagen und an Brückentagen um 6:30 Uhr geschlossen.
+
+Dabei zählen alle angekreuzten Tage, also zum Beispiel auch der Nikolaustag.
+
 ### Rollläden mit dem Adapter Shuttercontrol
 
 Ganz ohne Skript geht es mit dem Adapter
@@ -273,9 +299,18 @@ keinen Wert (`null`), und die übrigen Datenpunkte sind `false`. Im Protokoll st
 
 ### Zwei angekreuzte Tage fallen auf dasselbe Datum
 
-Dann steht nur einer der beiden Namen im Datenpunkt. Am 24. Dezember 2028 ist das
-zum Beispiel „4. Advent“ und nicht „Heiligabend“. `heute.boolean` ist trotzdem
-richtig.
+Dann stehen beide Namen im Datenpunkt, getrennt durch einen Schrägstrich. Am
+3. Oktober 2027 ist das zum Beispiel `Erntedankfest / Tag der deutschen Einheit`.
+Skripte, die einen Namen vergleichen, sollten den Text deshalb zuerst am Schrägstrich
+teilen:
+
+```js
+const names = getState('feiertage.0.heute.Name').val.split(' / ');
+const isUnityDay = names.includes('Tag der deutschen Einheit');
+```
+
+Es zählt der ganze Name, auch ein Zusatz in Klammern wie bei
+`Heilige Drei Könige (BW, BY, ST)`, wenn er nicht ausgeblendet ist.
 
 ### Ein Tag fehlt
 
