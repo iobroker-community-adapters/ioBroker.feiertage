@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "feiertage",
-    "version": "1.7.0",
+    "version": "1.8.0",
     "news": {
+      "1.8.0": {
+        "en": "New day for Italy: Saint Francis Day on the 4th of October, a public holiday since 2026. It is not ticked at first\nNew day: Holy Saturday. It is not ticked at first\nNew states for yesterday: yesterday.boolean, yesterday.name, gestern.boolean and gestern.Name\nIf two ticked days are on the same date, both names are shown now, for example \"Harvest festival / Day of German unity\"",
+        "de": "Neuer Tag für Italien: Tag des Franz von Assisi am 4. Oktober, seit 2026 ein Feiertag. Er ist zunächst nicht angekreuzt\nNeuer Tag: Karsamstag. Er ist zunächst nicht angekreuzt\nNeue Datenpunkte für gestern: gestern.boolean, gestern.Name, yesterday.boolean und yesterday.name\nFallen zwei angekreuzte Tage auf dasselbe Datum, werden jetzt beide Namen angezeigt, zum Beispiel \"Erntedankfest / Tag der deutschen Einheit\"",
+        "ru": "Новый день для Италии: День святого Франциска Ассизского 4 октября, праздничный день с 2026 года. Изначально он не отмечен\nНовый день: Великая суббота. Изначально он не отмечен\nНовые состояния для вчерашнего дня: yesterday.boolean, yesterday.name, gestern.boolean и gestern.Name\nЕсли два отмеченных дня приходятся на одну дату, теперь показываются оба названия через косую черту",
+        "pt": "Novo dia para Itália: Dia de São Francisco a 4 de outubro, feriado desde 2026. Inicialmente não está marcado\nNovo dia: Sábado Santo. Inicialmente não está marcado\nNovos estados para ontem: yesterday.boolean, yesterday.name, gestern.boolean e gestern.Name\nSe dois dias marcados calharem na mesma data, são agora mostrados os dois nomes, separados por uma barra",
+        "nl": "Nieuwe dag voor Italië: Sint-Franciscusdag op 4 oktober, een feestdag sinds 2026. Deze is eerst niet aangevinkt\nNieuwe dag: Stille Zaterdag. Deze is eerst niet aangevinkt\nNieuwe datapunten voor gisteren: yesterday.boolean, yesterday.name, gestern.boolean en gestern.Name\nAls twee aangevinkte dagen op dezelfde datum vallen, worden nu beide namen getoond, gescheiden door een schuine streep",
+        "fr": "Nouveau jour pour l'Italie : la Saint-François le 4 octobre, jour férié depuis 2026. Il n'est pas coché au départ\nNouveau jour : Samedi saint. Il n'est pas coché au départ\nNouveaux états pour hier : yesterday.boolean, yesterday.name, gestern.boolean et gestern.Name\nSi deux jours cochés tombent à la même date, les deux noms sont désormais affichés, séparés par une barre oblique",
+        "it": "Nuovo giorno per l'Italia: Festa di San Francesco il 4 ottobre, giorno festivo dal 2026. Inizialmente non è selezionato\nNuovo giorno: Sabato santo. Inizialmente non è selezionato\nNuovi stati per ieri: yesterday.boolean, yesterday.name, gestern.boolean e gestern.Name\nSe due giorni selezionati cadono nella stessa data, ora vengono mostrati entrambi i nomi, separati da una barra",
+        "es": "Nuevo día para Italia: San Francisco el 4 de octubre, festivo desde 2026. Al principio no está marcado\nNuevo día: Sábado Santo. Al principio no está marcado\nNuevos estados para ayer: yesterday.boolean, yesterday.name, gestern.boolean y gestern.Name\nSi dos días marcados caen en la misma fecha, ahora se muestran los dos nombres, separados por una barra",
+        "pl": "Nowy dzień dla Włoch: Dzień św. Franciszka 4 października, święto od 2026 roku. Początkowo nie jest zaznaczony\nNowy dzień: Wielka Sobota. Początkowo nie jest zaznaczony\nNowe stany dla wczoraj: yesterday.boolean, yesterday.name, gestern.boolean i gestern.Name\nJeśli dwa zaznaczone dni przypadają na tę samą datę, teraz pokazywane są obie nazwy, oddzielone ukośnikiem",
+        "uk": "Новий день для Італії: День святого Франциска Ассізького 4 жовтня, святковий день з 2026 року. Спочатку він не позначений\nНовий день: Велика субота. Спочатку він не позначений\nНові стани для вчорашнього дня: yesterday.boolean, yesterday.name, gestern.boolean і gestern.Name\nЯкщо два позначені дні припадають на одну дату, тепер показуються обидві назви через скісну риску",
+        "zh-cn": "意大利新增节日：10月4日圣方济各日，自2026年起为公共假日。初始未勾选\n新增节日：圣周六。初始未勾选\n新增昨天的状态：yesterday.boolean、yesterday.name、gestern.boolean 和 gestern.Name\n如果两个勾选的节日在同一天，现在会显示两个名称，以斜线分隔"
+      },
       "1.7.0": {
         "en": "Adapter requires js-controller >= 7.2.5 now\nAdapter requires admin >= 8.3.5 now\nNew settings page in all languages: the days are sorted into groups that can be opened and closed, and show when they are and where they are valid\nNew option to hide the additions in brackets in the holiday names\nThe user guides in German and English have been rewritten\nDependencies have been updated",
         "de": "Der Adapter benötigt jetzt js-controller >= 7.2.5\nDer Adapter benötigt jetzt admin >= 8.3.5\nNeue Einstellungsseite in allen Sprachen: Die Tage sind in Gruppen sortiert, die sich auf- und zuklappen lassen, und zeigen, wann sie sind und wo sie gelten\nNeue Option, um die Zusätze in Klammern in den Feiertagsnamen auszublenden\nDie Anleitungen auf Deutsch und Englisch wurden neu geschrieben\nAbhängigkeiten wurden aktualisiert",
@@ -80,19 +93,6 @@
         "pl": "2.1. zostało błędnie uznane za wakacje. To zostało naprawione. [# 289, # 132]\nZaktualizowano zależności",
         "uk": "2.1. Некоректно вважається святом. Це було виправлено. [#289, #132]\nЗалежність було оновлено",
         "zh-cn": "2.1. 被错误地视为假日。 这已经解决了。 [#289,#132] (中文(简体) )\n依赖关系已更新"
-      },
-      "1.2.0": {
-        "en": "Adapter requires node.js 18 and js-controller >= 5 now\nDependencies have been updated",
-        "de": "Adapter benötigt node.js 18 und js-controller >= 5 jetzt\nAbhängigkeiten wurden aktualisiert",
-        "ru": "Адаптер требует node.js 18 и js-controller >= 5 сейчас\nЗависимость обновлена",
-        "pt": "Adapter requer node.js 18 e js-controller >= 5 agora\nAs dependências foram atualizadas",
-        "nl": "Adapter vereist node.js 18 en js-controller Nu 5\nAfhankelijkheden zijn bijgewerkt",
-        "fr": "Adaptateur nécessite node.js 18 et js-controller >= 5 maintenant\nLes dépendances ont été actualisées",
-        "it": "Adattatore richiede node.js 18 e js-controller >= 5 ora\nLe dipendenze sono state aggiornate",
-        "es": "Adaptador requiere node.js 18 y js-controller √= 5 ahora\nSe han actualizado las dependencias",
-        "pl": "Adapter wymaga node.js 18 i sterownika js- > = 5 teraz\nZaktualizowano zależności",
-        "uk": "Адаптер вимагає node.js 18 і js-controller >= 5 тепер\nЗалежність було оновлено",
-        "zh-cn": "适配器需要节点.js 18和js控制器 QQ 现在5号\n依赖关系已更新"
       }
     },
     "titleLang": {

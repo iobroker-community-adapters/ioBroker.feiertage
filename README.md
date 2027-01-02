@@ -61,7 +61,7 @@ The states with a German ID always contain the German holiday name. The others u
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 1.8.0 (2027-01-02)
 - (Schimi1983) New day for Italy: Saint Francis Day on the 4th of October, a public holiday since 2026. It is not ticked at first [#478]
 - (Schimi1983) New day: Holy Saturday. It is not ticked at first
 - (Schimi1983) New states for yesterday: `yesterday.boolean`, `yesterday.name`, `gestern.boolean` and `gestern.Name` [#325]
@@ -90,12 +90,6 @@ The states with a German ID always contain the German holiday name. The others u
 ### 1.4.0 (2026-05-04)
 - (copilot) Adapter requires node.js >= 22 now
 - (copilot) Adapter requires admin >= 7.7.22 now
-- (mcm1957) Dependencies have been updated
-
-### 1.3.0 (2026-02-16)
-- (mcm1957) Adapter requires node.js >= 20 now
-- (copilot) Adapter requires js-controller >= 6.0.11 now
-- (copilot) Adapter requires admin >= 7.6.17 now
 - (mcm1957) Dependencies have been updated
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)

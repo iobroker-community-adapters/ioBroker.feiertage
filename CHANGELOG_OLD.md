@@ -1,4 +1,10 @@
 # Older changes
+## 1.3.0 (2026-02-16)
+- (mcm1957) Adapter requires node.js >= 20 now
+- (copilot) Adapter requires js-controller >= 6.0.11 now
+- (copilot) Adapter requires admin >= 7.6.17 now
+- (mcm1957) Dependencies have been updated
+
 ## 1.2.1 (2025-01-04)
 * (Diginix) 2.1. has been incorrectly considered to be an holiday. This has been fixed. [#289, #132]
 * (mcm1957) Dependencies have been updated
