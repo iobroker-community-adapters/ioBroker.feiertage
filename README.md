@@ -50,7 +50,7 @@ The states with a German ID always contain the German holiday name. The others u
 
 - The adapter starts once a day at midnight, after the settings were saved and after a restart of ioBroker. It writes the states and stops again, so it is normal that the instance is not running the rest of the day.
 - Some names contain an addition in brackets, for example `Epiphany (BW, BY, ST)`. The option "Hide additions in brackets" removes it.
-- If two ticked days are on the same date, only one name is shown.
+- If two ticked days are on the same date, both names are shown, for example `Harvest festival / Day of German unity`.
 - If no day is ticked, the names and dates are empty and the number of days is `null`.
 - For a second selection of days, add another instance.
 - You cannot add your own days. If a day is missing, please open an [issue](https://github.com/iobroker-community-adapters/ioBroker.feiertage/issues).
@@ -65,6 +65,7 @@ The states with a German ID always contain the German holiday name. The others u
 - (Schimi1983) New day for Italy: Saint Francis Day on the 4th of October, a public holiday since 2026. It is not ticked at first [#478]
 - (Schimi1983) New day: Holy Saturday. It is not ticked at first
 - (Schimi1983) New states for yesterday: `yesterday.boolean`, `yesterday.name`, `gestern.boolean` and `gestern.Name` [#325]
+- (Schimi1983) If two ticked days are on the same date, both names are shown now, for example `Harvest festival / Day of German unity` [#57]
 
 ### 1.7.0 (2027-01-02)
 - (copilot) Adapter requires js-controller >= 7.2.5 now

@@ -291,9 +291,10 @@ keinen Wert (`null`), und die übrigen Datenpunkte sind `false`. Im Protokoll st
 
 ### Zwei angekreuzte Tage fallen auf dasselbe Datum
 
-Dann steht nur einer der beiden Namen im Datenpunkt. Am 24. Dezember 2028 ist das
-zum Beispiel „4. Advent“ und nicht „Heiligabend“. `heute.boolean` ist trotzdem
-richtig.
+Dann stehen beide Namen im Datenpunkt, getrennt durch einen Schrägstrich. Am
+3. Oktober 2027 ist das zum Beispiel `Erntedankfest / Tag der deutschen Einheit`.
+Skripte, die einen Namen vergleichen, sollten deshalb mit `includes` prüfen, ob er
+enthalten ist.
 
 ### Ein Tag fehlt
 

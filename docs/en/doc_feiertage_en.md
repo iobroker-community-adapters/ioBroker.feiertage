@@ -283,8 +283,9 @@ enabled".
 
 ### Two ticked days are on the same date
 
-Only one of the two names is in the state then. On 24 December 2028, for example,
-this is "4th Advent" and not "Christmas Eve". `today.boolean` is correct anyway.
+Both names are in the state then, separated by a slash. On 3 October 2027, for
+example, this is `Harvest festival / Day of German unity`. Scripts that compare a
+name should therefore use `includes` to check whether it is contained.
 
 ### A day is missing
 

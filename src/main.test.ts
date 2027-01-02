@@ -350,6 +350,29 @@ describe('feiertage', () => {
             assert.equal(states['today.name'], `${en} ${comment_en}`);
         });
 
+        it('have both names if two holidays are on the same day', async () => {
+            const keys = ['einheitstag', 'erntedankfest'];
+            let states = await runOn('2027-10-03', keys, 'en');
+            assert.equal(states['heute.Name'], 'Erntedankfest / Tag der deutschen Einheit');
+            assert.equal(states['today.name'], 'Harvest festival / Day of German unity');
+            assert.equal(states['today.boolean'], true);
+
+            states = await runOn('2027-10-01', keys);
+            assert.equal(states['uebermorgen.Name'], 'Erntedankfest / Tag der deutschen Einheit');
+            assert.equal(states['naechster.Name'], 'Erntedankfest / Tag der deutschen Einheit');
+            assert.equal(states['naechster.Datum'], '03.10.2027');
+            assert.equal(states['naechster.Dauer'], 2);
+
+            // each name loses its own addition with "hideComments"
+            for (const [hideComments, name] of [
+                [false, 'Tag der Befreiung (neue Bundesländer) / Muttertag'],
+                [true, 'Tag der Befreiung / Muttertag'],
+            ] as const) {
+                states = await runOn('2033-05-08', ['tderbefreiung', 'muttertag'], 'de', undefined, 0, hideComments);
+                assert.equal(states['heute.Name'], name);
+            }
+        });
+
         it('never contains "undefined"', async () => {
             for (const lang of ['de', 'en', 'ru', 'fr']) {
                 for (const key of Object.keys(holidays)) {

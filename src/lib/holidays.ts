@@ -29,7 +29,7 @@ export interface Holiday {
     michaelisOffset?: number;
 }
 
-/** All holidays by their key. If two holidays fall on the same day, the first enabled one counts. */
+/** All holidays by their key. If two enabled holidays fall on the same day, their names are shown in this order. */
 export const holidays: Record<string, Holiday> = {
     neujahr: {
         enabled: true,
