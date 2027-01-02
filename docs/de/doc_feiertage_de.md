@@ -250,11 +250,19 @@ Skript so:
 
 ```js
 const isHoliday = day => getState(`feiertage.0.${day}.boolean`).val;
-const weekday = new Date().getDay(); // 1 = Montag, 5 = Freitag
-const isBridgeDay =
-    !isHoliday('heute') &&
-    ((weekday === 1 && isHoliday('morgen')) || (weekday === 5 && isHoliday('gestern')));
+
+schedule('30 6 * * 1-5', () => {
+    const weekday = new Date().getDay(); // 1 = Montag, 5 = Freitag
+    const isBridgeDay =
+        (weekday === 1 && isHoliday('morgen')) || (weekday === 5 && isHoliday('gestern'));
+    if (!isHoliday('heute') && !isBridgeDay) {
+        setState('0_userdata.0.rollladen', 100); // 100 = ganz offen
+    }
+});
 ```
+
+Dieses Skript ersetzt das Skript aus dem ersten Beispiel. Die Rollläden bleiben damit
+an Feiertagen und an Brückentagen um 6:30 Uhr geschlossen.
 
 Dabei zählen alle angekreuzten Tage, also zum Beispiel auch der Nikolaustag.
 
@@ -293,8 +301,16 @@ keinen Wert (`null`), und die übrigen Datenpunkte sind `false`. Im Protokoll st
 
 Dann stehen beide Namen im Datenpunkt, getrennt durch einen Schrägstrich. Am
 3. Oktober 2027 ist das zum Beispiel `Erntedankfest / Tag der deutschen Einheit`.
-Skripte, die einen Namen vergleichen, sollten deshalb mit `includes` prüfen, ob er
-enthalten ist.
+Skripte, die einen Namen vergleichen, sollten den Text deshalb zuerst am Schrägstrich
+teilen:
+
+```js
+const names = getState('feiertage.0.heute.Name').val.split(' / ');
+const isUnityDay = names.includes('Tag der deutschen Einheit');
+```
+
+Es zählt der ganze Name, auch ein Zusatz in Klammern wie bei
+`Heilige Drei Könige (BW, BY, ST)`, wenn er nicht ausgeblendet ist.
 
 ### Ein Tag fehlt
 

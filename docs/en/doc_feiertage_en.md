@@ -242,11 +242,19 @@ settings contains only three of them. A script detects all others like this:
 
 ```js
 const isHoliday = day => getState(`feiertage.0.${day}.boolean`).val;
-const weekday = new Date().getDay(); // 1 = Monday, 5 = Friday
-const isBridgeDay =
-    !isHoliday('today') &&
-    ((weekday === 1 && isHoliday('tomorrow')) || (weekday === 5 && isHoliday('yesterday')));
+
+schedule('30 6 * * 1-5', () => {
+    const weekday = new Date().getDay(); // 1 = Monday, 5 = Friday
+    const isBridgeDay =
+        (weekday === 1 && isHoliday('tomorrow')) || (weekday === 5 && isHoliday('yesterday'));
+    if (!isHoliday('today') && !isBridgeDay) {
+        setState('0_userdata.0.shutter', 100); // 100 = fully open
+    }
+});
 ```
+
+This script replaces the one from the first example. The shutters then stay closed at
+6:30 on holidays and on bridge days.
 
 All ticked days count here, for example also St Nicholas' Day.
 
@@ -285,7 +293,15 @@ enabled".
 
 Both names are in the state then, separated by a slash. On 3 October 2027, for
 example, this is `Harvest festival / Day of German unity`. Scripts that compare a
-name should therefore use `includes` to check whether it is contained.
+name should therefore split the text at the slash first:
+
+```js
+const names = getState('feiertage.0.today.name').val.split(' / ');
+const isUnityDay = names.includes('Day of German unity');
+```
+
+The whole name must match, including an addition in brackets such as
+`Epiphany (BW, BY, ST)` if it is not hidden.
 
 ### A day is missing
 
