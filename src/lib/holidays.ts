@@ -117,6 +117,13 @@ export const holidays: Record<string, Holiday> = {
         ru: 'Великая пятница',
         easterOffset: -2,
     },
+    karsamstag: {
+        enabled: false,
+        en: 'Holy Saturday',
+        de: 'Karsamstag',
+        ru: 'Великая суббота',
+        easterOffset: -1,
+    },
     ostersonntag: {
         enabled: true,
         en: 'Easter Sunday',
@@ -283,6 +290,13 @@ export const holidays: Record<string, Holiday> = {
         de: 'Tag der deutschen Einheit',
         ru: 'День объединения Германии',
         offset: 275,
+    },
+    itafranziskus: {
+        enabled: false,
+        en: 'Saint Francis Day Italy',
+        de: 'Tag des Franz von Assisi in Italien',
+        ru: 'День святого Франциска Ассизского (Италия)',
+        offset: 276,
     },
     autnationaltag: {
         enabled: false,

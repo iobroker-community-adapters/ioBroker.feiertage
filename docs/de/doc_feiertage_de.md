@@ -7,7 +7,7 @@ der nächste kommt. Damit lassen sich zum Beispiel Wecker, Heizung oder Rollläd
 an Feiertagen anders steuern als an Werktagen.
 
 Welche Tage als Feiertag zählen, wird in den Einstellungen ausgewählt. Zur Wahl
-stehen 53 Tage aus Deutschland, Österreich, der Schweiz und Italien. Alles wird
+stehen 55 Tage aus Deutschland, Österreich, der Schweiz und Italien. Alles wird
 auf dem eigenen Rechner berechnet. Ein Konto oder ein Online-Dienst ist nicht
 nötig.
 
@@ -106,26 +106,27 @@ Diese Tabelle enthält alle gesetzlichen Feiertage, die sich ankreuzen lassen. I
 Einstellungen stehen sie in den ersten drei Gruppen, nur Silvester steht in der Gruppe
 „Advent und Jahresende“. Ein leeres Feld bedeutet: dort kein gesetzlicher Feiertag.
 
-| Tag                             | Datum                       | Österreich | Schweiz         | Italien      |
-|---------------------------------|-----------------------------|------------|-----------------|--------------|
-| Neujahr                         | 1. Januar                   | ja         | ja              | ja           |
-| Heilige Drei Könige             | 6. Januar                   | ja         | je nach Kanton  | ja           |
-| Karfreitag                      | Freitag im März oder April  |            | je nach Kanton  |              |
-| Ostermontag                     | Montag im März oder April   | ja         | je nach Kanton  | ja           |
-| Tag der Befreiung in Italien    | 25. April                   |            |                 | ja           |
-| Tag der Arbeit                  | 1. Mai                      | ja         | je nach Kanton  | ja           |
-| Christi Himmelfahrt             | Donnerstag im Mai oder Juni | ja         | ja              |              |
-| Pfingstmontag                   | Montag im Mai oder Juni     | ja         | je nach Kanton  | nur Südtirol |
-| Tag der Republik in Italien     | 2. Juni                     |            |                 | ja           |
-| Fronleichnam                    | Donnerstag im Mai oder Juni | ja         | je nach Kanton  |              |
-| Nationalfeiertag in der Schweiz | 1. August                   |            | ja              |              |
-| Mariä Himmelfahrt               | 15. August                  | ja         | je nach Kanton  | ja           |
-| Nationalfeiertag in Österreich  | 26. Oktober                 | ja         |                 |              |
-| Allerheiligen                   | 1. November                 | ja         | je nach Kanton  | ja           |
-| Mariä Empfängnis                | 8. Dezember                 | ja         | je nach Kanton  | ja           |
-| 1. Weihnachtstag                | 25. Dezember                | ja         | ja              | ja           |
-| 2. Weihnachtstag                | 26. Dezember                | ja         | je nach Kanton  | ja           |
-| Silvester                       | 31. Dezember                |            | nur Kanton Genf |              |
+| Tag                                 | Datum                       | Österreich | Schweiz         | Italien       |
+|-------------------------------------|-----------------------------|------------|-----------------|---------------|
+| Neujahr                             | 1. Januar                   | ja         | ja              | ja            |
+| Heilige Drei Könige                 | 6. Januar                   | ja         | je nach Kanton  | ja            |
+| Karfreitag                          | Freitag im März oder April  |            | je nach Kanton  |               |
+| Ostermontag                         | Montag im März oder April   | ja         | je nach Kanton  | ja            |
+| Tag der Befreiung in Italien        | 25. April                   |            |                 | ja            |
+| Tag der Arbeit                      | 1. Mai                      | ja         | je nach Kanton  | ja            |
+| Christi Himmelfahrt                 | Donnerstag im Mai oder Juni | ja         | ja              |               |
+| Pfingstmontag                       | Montag im Mai oder Juni     | ja         | je nach Kanton  | nur Südtirol  |
+| Tag der Republik in Italien         | 2. Juni                     |            |                 | ja            |
+| Fronleichnam                        | Donnerstag im Mai oder Juni | ja         | je nach Kanton  |               |
+| Nationalfeiertag in der Schweiz     | 1. August                   |            | ja              |               |
+| Mariä Himmelfahrt                   | 15. August                  | ja         | je nach Kanton  | ja            |
+| Tag des Franz von Assisi in Italien | 4. Oktober                  |            |                 | ja, seit 2026 |
+| Nationalfeiertag in Österreich      | 26. Oktober                 | ja         |                 |               |
+| Allerheiligen                       | 1. November                 | ja         | je nach Kanton  | ja            |
+| Mariä Empfängnis                    | 8. Dezember                 | ja         | je nach Kanton  | ja            |
+| 1. Weihnachtstag                    | 25. Dezember                | ja         | ja              | ja            |
+| 2. Weihnachtstag                    | 26. Dezember                | ja         | je nach Kanton  | ja            |
+| Silvester                           | 31. Dezember                |            | nur Kanton Genf |               |
 
 Ostersonntag und Pfingstsonntag fallen immer auf einen Sonntag und stehen deshalb
 nicht in der Tabelle.
@@ -152,7 +153,6 @@ der Schweiz, 1. Weihnachtstag und 2. Weihnachtstag.
 Einige Feiertage gibt es im Adapter nicht, zum Beispiel:
 
 - Berlin: 17. Juni 2028, nur in diesem Jahr Feiertag
-- Italien: 4. Oktober, ab 2026 wieder Feiertag
 - mehrere Kantone: Berchtoldstag (2. Januar) und Josefstag (19. März)
 - einzelne Kantone: 1. März (Neuenburg), Fahrtsfest (Glarus), Genfer Bettag (Genf)
   und Bettagsmontag (Waadt)

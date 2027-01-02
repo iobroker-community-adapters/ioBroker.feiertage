@@ -66,6 +66,7 @@ weltfrauentag | Weltfrauentag | междунаро́дный же́нский д
 palmsonntag | Palmsonntag | Ве́рбное Воскресе́нье | Palm Sunday
 gruendonnerstag | Gründonnerstag | Вели́кий четве́рг | Holy Thursday
 karfreitag | Karfreitag | Великая пятница | Good Friday
+karsamstag | Karsamstag | Великая суббота | Holy Saturday
 ostersonntag | Ostersonntag | Католическая пасха - Воскресение | Easter Sunday
 ostermontag | Ostermontag | Католическая пасха - Понедельник | Easter Monday
 itatderbefreiung | Tag der Befreiung in Italien | день освобождения (Италия) | Liberation Day Italy
@@ -89,6 +90,7 @@ wkinder | Weltkindertag (Thüringen) | Всемирный день защиты 
 michaelistag | Michaelistag | ??? | Michaelmas
 erntedankfest | Erntedankfest | пра́здник урожа́я | Harvest festival
 einheitstag | Tag der deutschen Einheit | День объединения Германии | Day of German unity
+itafranziskus | Tag des Franz von Assisi in Italien | День святого Франциска Ассизского (Италия) | Saint Francis Day Italy
 autnationaltag | Nationalfeiertag in Österreich | Австрийский национальный день | National Day Austria
 reformationstag | Reformationstag (BB, HB, HH, MV, NI, SN, SH, ST, TH) | День Реформации (Хэллоуин) (BB, HB, HH, MV, NI, SN, SH, ST, TH) | Reformation Day (BB, HB, HH, MV, NI, SN, SH, ST, TH)
 allerheiligen | Allerheiligen (BW, BY, NW, RP, SL) | День всех святых (Хэллоуин) (BW, BY, NW, RP, SL) | All Saints' Day (BW, BY, NW, RP, SL)
@@ -220,6 +222,7 @@ describe('feiertage', () => {
         const dates = {
             2024: {
                 rosenmontag: '02-12',
+                karsamstag: '03-30',
                 ostersonntag: '03-31',
                 muttertag: '05-12',
                 erntedankfest: '10-06',
@@ -228,6 +231,7 @@ describe('feiertage', () => {
             },
             2025: {
                 rosenmontag: '03-03',
+                karsamstag: '04-19',
                 ostersonntag: '04-20',
                 muttertag: '05-11',
                 erntedankfest: '10-05',
@@ -236,6 +240,7 @@ describe('feiertage', () => {
             },
             2026: {
                 rosenmontag: '02-16',
+                karsamstag: '04-04',
                 ostersonntag: '04-05',
                 muttertag: '05-10',
                 erntedankfest: '10-04',
@@ -245,6 +250,7 @@ describe('feiertage', () => {
             // Dec 25 is a Sunday
             2033: {
                 rosenmontag: '02-28',
+                karsamstag: '04-16',
                 ostersonntag: '04-17',
                 muttertag: '05-08',
                 erntedankfest: '10-02',
@@ -259,6 +265,14 @@ describe('feiertage', () => {
                     assert.equal(states['heute.boolean'], true, `${key} on ${year}-${day}`);
                 }
             });
+        }
+    });
+
+    it('finds Saint Francis Day on Oct 4, also in a leap year', async () => {
+        for (const year of [2026, 2027, 2028]) {
+            const states = await runOn(`${year}-10-03`, ['itafranziskus']);
+            assert.equal(states['heute.boolean'], false);
+            assert.equal(states['naechster.Datum'], `04.10.${year}`);
         }
     });
 

@@ -6,7 +6,7 @@ The adapter shows whether today, tomorrow or the day after tomorrow is a holiday
 and when the next one is. This makes it possible, for example, to control alarm
 clocks, heating or shutters differently on holidays than on working days.
 
-The days that count as holidays are selected in the settings. There are 53 days
+The days that count as holidays are selected in the settings. There are 55 days
 from Germany, Austria, Switzerland and Italy to choose from. Everything is
 calculated on your own computer. No account and no online service is needed.
 
@@ -119,6 +119,7 @@ year". An empty field means: not a public holiday there.
 | Corpus Christi                     | Thursday in May or June  | yes     | varies by canton      |                  |
 | National Day Switzerland           | 1 August                 |         | yes                   |                  |
 | Assumption of Mary                 | 15 August                | yes     | varies by canton      | yes              |
+| Saint Francis Day Italy            | 4 October                |         |                       | yes, since 2026  |
 | National Day Austria               | 26 October               | yes     |                       |                  |
 | All Saints' Day                    | 1 November               | yes     | varies by canton      | yes              |
 | Feast of the Immaculate Conception | 8 December               | yes     | varies by canton      | yes              |
@@ -149,7 +150,6 @@ Switzerland, Christmas Day and 2nd Christmas Day.
 Some holidays are not available in the adapter, for example:
 
 - Berlin: 17 June 2028, a holiday in this year only
-- Italy: 4 October, a holiday again from 2026
 - several cantons: Berchtold's Day (2 January) and Saint Joseph's Day (19 March)
 - single cantons: 1 March (Neuchâtel), Fahrtsfest (Glarus), Jeûne genevois (Geneva)
   and Lundi du Jeûne fédéral (Vaud)
